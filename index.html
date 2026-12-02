@@ -89,7 +89,8 @@
       <ul class="topics">
         <li>
           <h3>How the Galilean moons rotate</h3>
-          <p>Io, Europa, Ganymede and Callisto keep one face towards Jupiter, but not perfectly. I model their libration and obliquity from the rotational equations of motion, using state-transition matrices and frequency analysis, so that small wobbles measured from orbit can be read as clues to what is inside.</p>
+          <p>Io, Europa, Ganymede and Callisto keep one face towards Jupiter, but not perfectly. I integrate their full rotational equations of motion and use the state-transition matrix to find starting conditions free of spurious wobbles, cutting them from thousands of microradians to numerical zero in a few iterations. The result is a reference rotation model for each moon, ready to compare with what JUICE and Europa Clipper will measure.</p>
+          <p class="ref">Astronomy &amp; Astrophysics, accepted 2026 · <a href="https://doi.org/10.5281/zenodo.21440076">Libration tables on Zenodo</a></p>
         </li>
         <li>
           <h3>Ganymede's interior with machine learning</h3>
@@ -138,6 +139,11 @@
       <h2 id="publications-h">Publications</h2>
       <ol class="pubs">
         <li>
+          <span class="when">2026</span>
+          <p>Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles<br>
+          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em>, accepted October 2026 · <a href="https://doi.org/10.5281/zenodo.21440076">data</a></p>
+        </li>
+        <li>
           <span class="when">2025</span>
           <p><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach</a><br>
           <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em></p>
@@ -156,6 +162,7 @@
 
       <h3 class="subhead">Selected talks</h3>
       <ul class="plain">
+        <li>EPSC 2026, poster on the Cassini states of the Galilean satellites</li>
         <li>XXI Italian Planetary Science Congress, Reggio Emilia, 2026</li>
         <li>EPSC–DPS Joint Meeting, Helsinki, 2025</li>
         <li>XX Italian Planetary Science Congress, Pescara, 2025</li>
