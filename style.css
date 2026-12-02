@@ -220,6 +220,7 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
 }
 
 .timeline h3 { font-size: 1.15rem; }
+.org-logo { display: block; height: 48px; width: auto; max-width: 130px; margin-bottom: .8rem; }
 .timeline p { color: var(--muted); }
 
 .pubs p { margin: 0; }
