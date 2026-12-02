@@ -3,77 +3,275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giulio Macrì - CV</title>
+  <title>Giulio Macrì · Planetary scientist</title>
+  <meta name="description" content="Giulio Macrì, planetary scientist and applied mathematician. Rotation and interior of Ganymede for ESA's JUICE mission, machine learning for planetary interiors, and coronal mass ejection arrival prediction.">
+  <meta property="og:title" content="Giulio Macrì · Planetary scientist">
+  <meta property="og:description" content="Rotation and interior of the Galilean moons, JUICE/GALA, and space-weather forecasting.">
+  <meta property="og:image" content="images/portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
   <header class="hero">
-    <div class="hero-overlay">
-      <div class="hero-content">
-        <img src="images/DSC_1456-HDR.jpg" alt="Giulio Macrì" class="profile-circle">
-        <h1>Giulio Macrì</h1>
-        <p>PhD Student in Astronomy | University of Padova</p>
-        <a href="#contact" class="hero-button">Get in Touch</a>
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-name" href="#top">G. Macrì</a>
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid" id="top">
+      <div class="hero-text">
+        <h1>Giulio<br>Macrì</h1>
+        <p class="lede">I study how moons spin, wobble and hide oceans, and when storms from the Sun reach Earth.</p>
+        <p class="role">Planetary scientist and applied mathematician. PhD in Astronomy, University of Padua. Associate member of the GALA team on ESA's JUICE mission.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#research">See my research</a>
+          <a class="btn btn-ghost" href="mailto:giuliomacri@hotmail.it">Email me</a>
+        </div>
       </div>
+
+      <figure class="orrery-wrap">
+        <svg id="orrery" viewBox="-305 -125 610 250" role="img" aria-labelledby="orrery-title orrery-desc">
+          <title id="orrery-title">The Galilean moons orbiting Jupiter</title>
+          <desc id="orrery-desc">Io, Europa and Ganymede circle Jupiter locked in a 1:2:4 orbital resonance, with Callisto further out.</desc>
+          <defs>
+            <linearGradient id="bands" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop offset="0" stop-color="#d9c6a5"/>
+              <stop offset=".18" stop-color="#e9dcc2"/>
+              <stop offset=".28" stop-color="#b98a5e"/>
+              <stop offset=".36" stop-color="#e6d6b8"/>
+              <stop offset=".48" stop-color="#c79a6a"/>
+              <stop offset=".55" stop-color="#efe3cb"/>
+              <stop offset=".66" stop-color="#a97a52"/>
+              <stop offset=".74" stop-color="#e4d3b3"/>
+              <stop offset=".86" stop-color="#c4a27c"/>
+              <stop offset="1" stop-color="#d6c19d"/>
+            </linearGradient>
+            <radialGradient id="shade" cx=".38" cy=".38" r=".75">
+              <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+            </radialGradient>
+          </defs>
+          <g id="orbits"></g>
+          <g id="behind"></g>
+          <g id="jupiter">
+            <circle r="40" fill="url(#bands)"/>
+            <ellipse cx="14" cy="12" rx="6" ry="3.5" fill="#b5654a" opacity=".8"/>
+            <circle r="40" fill="url(#shade)"/>
+          </g>
+          <g id="front"></g>
+        </svg>
+        <figcaption>Io, Europa and Ganymede are locked in a 1:2:4 resonance: for every orbit of Ganymede, Europa makes two and Io four. Real periods, sped up about 19,000 times.</figcaption>
+      </figure>
     </div>
   </header>
 
-  <div class="main-container">
-    <section id="about" class="card">
-      <h2>About Me</h2>
-      <p>I am a PhD student in Astronomy at the University of Padua.
-        <!-- and Dr. Hauke Hussmann.  -->
-        I am a associate member of the GALA team (Co-I Prof. Stefano Casotto), which is responsible for the Ganymede Laser Altimeter (GALA) on the JUICE mission.
-        My research focuses on investigating the tidal deformations and rotational dynamics of Ganymede using data from the Ganymede Laser Altimeter (GALA), part of the JUICE mission set to arrive at the Jupiter system in 2031.
-      </p>  
-    </section>
-
-    <section id="education" class="card">
-      <h2>Education</h2>
-      <div class="education-grid">
-        <div class="education-item">
-          <h3>PhD in Astronomy</h3>
-          <p><img src="images/unipd_logo.png" alt="University of Padua Logo" class="education-logo">University of Padua, 2023–Present</p>
-          <p>Thesis: The Internal Structure and Rotational State of Ganymede</p>
-          <p>Supervisor: Prof. Stefano Casotto</p>
-        </div>
-        <div class="education-item">
-          <h3>MSc in Mathematical Engineering</h3>
-          <p><img src="images/unipd_logo.png" alt="University of Padua Logo" class="education-logo">University of Padua, 2021–2023</p>
-          <p>Grade: 110/110 e Lode</p>
-          <p>Thesis: Periodic Orbits in the Circular Restricted Three-Body Problem and Transfers from the Lunar Gateway to Lunar Repeating Ground Track Orbits</p>
-          <p>Supervisor: Prof. Stefano Casotto</p>
-          <p>Co-supervisor: Dr. Nicola Baresi (University of Surrey)</p>
-        </div>
-        <div class="education-item">
-          <h3>BSc in Mathematics</h3>
-          <p><img src="images/unict_logo_new.png" alt="University of Catania Logo" class="education-logo">University of Catania, 2017–2020</p>
-          <p>Grade: 110/110</p>
-          <p>Thesis: Knight’s Tour on The Chessboard: an Endgame Study and Hamiltonian Circuits</p>
-          <p>Supervisor: Prof. Elena Maria Guardo</p>
-        </div>
+  <main>
+    <section class="section about" aria-labelledby="about-h">
+      <div class="about-text">
+        <h2 id="about-h">About</h2>
+        <p>I work where celestial mechanics meets geophysics. My PhD at the University of Padua, with Prof. Stefano Casotto, asked what Ganymede's rotation and tides reveal about its interior: its ice shell, its ocean and its core.</p>
+        <p>Most days that means deriving equations of motion, writing estimation code in Python, MATLAB and Fortran, and checking both until they agree with each other and with the data. I've done this at the University of Padua, at the DLR Institute of Space Research in Berlin and at INAF's observatory in Catania.</p>
+        <p>I also review papers for <em>Icarus</em>, grade solutions for the Italian Astronomy Olympiad, and design science activities for the public.</p>
       </div>
+      <img class="portrait" src="images/portrait.jpg" width="900" height="1200" alt="Portrait of Giulio Macrì on a mountain viewpoint" loading="lazy">
     </section>
 
-    <section id="publications" class="card">
-      <h2>Publications & Conferences</h2>
-      <p>Coming soon...</p>
-    </section>
-
-    <section id="contact" class="card">
-      <h2>Contact</h2>
-      <ul class="contact-list">
-        <li><i class="fas fa-envelope"></i> <a href="mailto:giulio.macri@phd.unipd.it">giulio.macri@phd.unipd.it</a></li>
-        <li><i class="fas fa-phone"></i> (+39) 3407688300</li>
-        <li><i class="fas fa-map-marker-alt"></i> University of Padova, Department of Physics and Astronomy, Vicolo dell'Osservatorio, 3, 35122, Padova, Italy</li>
+    <section class="section" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <ul class="topics">
+        <li>
+          <h3>How the Galilean moons rotate</h3>
+          <p>Io, Europa, Ganymede and Callisto keep one face towards Jupiter, but not perfectly. I model their libration and obliquity from the rotational equations of motion, using state-transition matrices and frequency analysis, so that small wobbles measured from orbit can be read as clues to what is inside.</p>
+        </li>
+        <li>
+          <h3>Ganymede's interior with machine learning</h3>
+          <p>I generated a large set of plausible interior models of Ganymede and trained a neural network to recover layer thicknesses, densities and ocean conductivity from the quantities JUICE will measure: moment of inertia, Love numbers, libration and the induced magnetic field.</p>
+          <p class="ref"><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Astronomy &amp; Astrophysics, 2025</a></p>
+        </li>
+        <li>
+          <h3>Weighing Ganymede with a laser</h3>
+          <p>With the GALA team at DLR Berlin, I simulate how laser altimetry from JUICE can pin down Ganymede's tidal Love number and moments of inertia, including realistic instrument noise and orbit errors.</p>
+        </li>
+        <li>
+          <h3>When will a solar storm arrive?</h3>
+          <p>At INAF Catania I built a parameter-estimation framework for the drag-based model of coronal mass ejections, fitted to STEREO heliospheric images with formal uncertainties. Checked against measured arrivals, it predicts arrival times with a mean absolute error of 12.1 hours, against 12.8 hours for the ARRCAT catalogue.</p>
+        </li>
       </ul>
     </section>
-  </div>
 
-  <footer class="footer">
-    <p>&copy; 2025 Giulio Macrì</p>
+    <section class="section" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Dec 2025 – Jun 2026</span>
+          <div>
+            <h3>Visiting researcher, INAF Astrophysical Observatory of Catania</h3>
+            <p>Coronal mass ejection propagation and arrival prediction, with Dr. Paolo Romano.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Feb – Aug 2025</span>
+          <div>
+            <h3>Visiting researcher, DLR Institute of Space Research, Berlin</h3>
+            <p>Department of Planetary Geodesy, with Dr. Hauke Hussmann. Ganymede Laser Altimeter (GALA) science for JUICE.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Oct 2023 – 2026</span>
+          <div>
+            <h3>PhD researcher, University of Padua</h3>
+            <p>Thesis: <em>The Internal Structure and Rotational State of Ganymede</em>. Associate member of the GALA Science Team and of JUICE Working Groups 1 and 5.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-h">
+      <h2 id="publications-h">Publications</h2>
+      <ol class="pubs">
+        <li>
+          <span class="when">2025</span>
+          <p><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach</a><br>
+          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em></p>
+        </li>
+        <li>
+          <span class="when">Under review</span>
+          <p>Parameter estimation in drag-based modeling of coronal mass ejection propagation from STEREO data<br>
+          <span class="authors">G. Macrì, P. Romano, S. Casotto</span> · AAS Journals</p>
+        </li>
+        <li>
+          <span class="when">In preparation</span>
+          <p>Estimating Ganymede's tidal Love number and moments of inertia from laser altimetry<br>
+          <span class="authors">G. Macrì et al.</span></p>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Selected talks</h3>
+      <ul class="plain">
+        <li>XXI Italian Planetary Science Congress, Reggio Emilia, 2026</li>
+        <li>EPSC–DPS Joint Meeting, Helsinki, 2025</li>
+        <li>XX Italian Planetary Science Congress, Pescara, 2025</li>
+        <li>JUICE Science Working Team Meeting, ESOC Darmstadt (online), 2024</li>
+      </ul>
+    </section>
+
+    <section class="section split" aria-labelledby="education-h">
+      <div>
+        <h2 id="education-h">Education</h2>
+        <ul class="plain degrees">
+          <li><strong>PhD in Astronomy</strong>University of Padua, 2023–2026</li>
+          <li><strong>MSc in Mathematical Engineering</strong>University of Padua, 2023, 110/110 cum laude. Thesis on periodic orbits in the restricted three-body problem and transfers from the Lunar Gateway, co-supervised by Dr. Nicola Baresi (University of Surrey).</li>
+          <li><strong>BSc in Mathematics</strong>University of Catania, 2020, 110/110. Thesis on the knight's tour and Hamiltonian circuits.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="service-h">Service and outreach</h2>
+        <ul class="plain degrees">
+          <li><strong>Peer reviewer</strong><em>Icarus</em> (Elsevier), since 2025</li>
+          <li><strong>Grading commission</strong>Italian Astronomy Olympiad, interregional round, Catania, 2026</li>
+          <li><strong>Long Night of Science</strong>Presented GALA and JUICE to visitors at DLR Berlin, 2025</li>
+          <li><strong>Festival di Astronomia</strong>Designed the hands-on lab <em>C'è un orologio in cielo!</em>, 2024</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+    <h2>Get in touch</h2>
+    <p>For research collaborations, talks or contract work in scientific computing and AI evaluation.</p>
+    <a class="email" href="mailto:giuliomacri@hotmail.it">giuliomacri@hotmail.it</a>
+    <ul class="links">
+      <li><a href="https://orcid.org/0009-0006-1219-2099">ORCID</a></li>
+      <li><a href="https://github.com/giuliomacri">GitHub</a></li>
+      <li>Catania, Italy</li>
+    </ul>
+    <p class="copy">© 2026 Giulio Macrì</p>
+    </div>
   </footer>
+
+  <script>
+  (function () {
+    const svg = document.getElementById('orrery');
+    const NS = 'http://www.w3.org/2000/svg';
+    const orbitsG = svg.querySelector('#orbits');
+    const behind = svg.querySelector('#behind');
+    const front = svg.querySelector('#front');
+    const tilt = 0.36;               // apparent flattening of the orbital plane
+    const daySeconds = 4.5;          // one Earth day of orbit takes 4.5 s on screen (~19,000x)
+
+    // Period in days, display radius, moon radius, colour; starting longitudes obey the
+    // Laplace relation  λ_Io − 3λ_Eu + 2λ_Ga = 180°.
+    const moons = [
+      { name: 'Io',       P: 1.769,  a: 88,  r: 6.5, fill: '#e2b53a', lon: 0 },
+      { name: 'Europa',   P: 3.551,  a: 132, r: 6,   fill: '#d9d2c3', lon: 60 },
+      { name: 'Ganymede', P: 7.155,  a: 190, r: 9,   fill: '#9c8a78', lon: 180, mark: true },
+      { name: 'Callisto', P: 16.689, a: 285, r: 8.5, fill: '#5f5850', lon: 250 }
+    ];
+
+    moons.forEach(m => {
+      const o = document.createElementNS(NS, 'ellipse');
+      o.setAttribute('rx', m.a); o.setAttribute('ry', m.a * tilt);
+      o.setAttribute('class', m.mark ? 'orbit orbit-mark' : 'orbit');
+      orbitsG.appendChild(o);
+
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'moon');
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', m.r); c.setAttribute('fill', m.fill);
+      g.appendChild(c);
+      if (m.mark) {
+        const ring = document.createElementNS(NS, 'circle');
+        ring.setAttribute('r', m.r + 5); ring.setAttribute('class', 'mark-ring');
+        g.appendChild(ring);
+      }
+      const t = document.createElementNS(NS, 'text');
+      t.textContent = m.name; t.setAttribute('y', -m.r - 7);
+      t.setAttribute('class', m.mark ? 'moon-label moon-label-mark' : 'moon-label');
+      g.appendChild(t);
+      m.el = g;
+      front.appendChild(g);
+    });
+
+    function place(seconds) {
+      const days = seconds / daySeconds;
+      moons.forEach(m => {
+        const lam = (m.lon * Math.PI / 180) + 2 * Math.PI * days / m.P;
+        const x = m.a * Math.cos(lam);
+        const y = m.a * tilt * Math.sin(lam);
+        m.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        // y < 0 is the far side of the orbit: draw the moon behind Jupiter there.
+        const target = y < 0 ? behind : front;
+        if (m.el.parentNode !== target) target.appendChild(m.el);
+        m.el.classList.toggle('near', Math.abs(x) < 48 && Math.abs(y) < 44);
+      });
+    }
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let start = null, raf = null;
+    function frame(ts) {
+      if (start === null) start = ts;
+      place((ts - start) / 1000);
+      raf = requestAnimationFrame(frame);
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      if (still.matches) { place(1.2); } else { start = null; raf = requestAnimationFrame(frame); }
+    }
+    still.addEventListener('change', run);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf); else run();
+    });
+    run();
+  })();
+  </script>
 </body>
 </html>
