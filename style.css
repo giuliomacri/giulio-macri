@@ -247,8 +247,8 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
   border-radius: 10px;
   padding: 2rem 1.75rem 1.75rem;
 }
-.degree img { display: block; width: 88px; height: 88px; object-fit: contain; object-position: left center; margin-bottom: 1.5rem; }
-.degree h3 { font-size: 1.6rem; line-height: 1.2; margin-bottom: .5rem; }
+.degree img { display: block; width: 60px; height: 60px; object-fit: contain; object-position: left center; margin-bottom: 1.25rem; }
+.degree h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: .5rem; }
 .degree p { margin: 0; font-size: 1.1rem; }
 .degree .years { color: var(--muted); font-family: var(--display); font-size: .98rem; margin-top: .25rem; }
 
