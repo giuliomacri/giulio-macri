@@ -226,7 +226,8 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
 .pubs a { font-weight: 600; }
 .authors { color: var(--muted); }
 
-.subhead { margin: 2.75rem 0 .75rem; font-size: 1.15rem; }
+.subhead { margin: 2.75rem 0 1rem; font-size: 1.15rem; }
+.subhead-first { margin-top: 0; }
 
 .plain { list-style: none; margin: 0; padding: 0; }
 .plain li { padding: .3rem 0; }

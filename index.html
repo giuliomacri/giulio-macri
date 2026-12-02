@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-02b">
+  <link rel="stylesheet" href="style.css?v=2026-12-02d">
 </head>
 <body>
 
@@ -19,9 +19,9 @@
     <nav class="nav" aria-label="Sections">
       <a class="nav-name" href="#top">G. Macrì</a>
       <ul>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -32,7 +32,7 @@
         <p class="lede">I study how moons spin, wobble and hide oceans, and when storms from the Sun reach Earth.</p>
         <p class="role">Planetary scientist and applied mathematician. PhD in Astronomy, University of Padua. Associate member of the GALA team on ESA's JUICE mission.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#research">See my research</a>
+          <a class="btn btn-primary" href="#publications">See my publications</a>
           <a class="btn btn-ghost" href="mailto:giuliomacri@hotmail.it">Email me</a>
         </div>
       </div>
@@ -84,28 +84,105 @@
       <img class="portrait" src="images/portrait.jpg" width="900" height="1200" alt="Portrait of Giulio Macrì on a mountain viewpoint" loading="lazy">
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-h">
-      <h2 id="research-h">Research</h2>
-      <ul class="topics">
-        <li>
-          <h3>How the Galilean moons rotate</h3>
-          <p>Io, Europa, Ganymede and Callisto keep one face towards Jupiter, but not perfectly. I integrate their full rotational equations of motion and use the state-transition matrix to find starting conditions free of spurious wobbles, cutting them from thousands of microradians to numerical zero in a few iterations. The result is a reference rotation model for each moon, ready to compare with what JUICE and Europa Clipper will measure.</p>
-          <p class="ref"><a href="papers/Macri_Casotto_2026_AA_Cassini_states_Galilean_satellites.pdf">Astronomy &amp; Astrophysics, 2026 (accepted manuscript, PDF)</a></p>
+    <section class="section" id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <ul class="degrees">
+        <li class="degree">
+          <img src="images/unipd_seal.png" alt="University of Padua seal" width="60" height="60">
+          <h3>PhD in Astronomy</h3>
+          <p>University of Padua</p>
+          <p class="years">2023 – 2026</p>
         </li>
-        <li>
-          <h3>Ganymede's interior with machine learning</h3>
-          <p>I generated a large set of plausible interior models of Ganymede and trained a neural network to recover layer thicknesses, densities and ocean conductivity from the quantities JUICE will measure: moment of inertia, Love numbers, libration and the induced magnetic field.</p>
-          <p class="ref"><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Astronomy &amp; Astrophysics, 2025</a></p>
+        <li class="degree">
+          <img src="images/unipd_seal.png" alt="University of Padua seal" width="60" height="60">
+          <h3>MSc in Mathematical Engineering</h3>
+          <p>University of Padua</p>
+          <p class="years">2021 – 2023 · 110/110 cum laude</p>
         </li>
-        <li>
-          <h3>Weighing Ganymede with a laser</h3>
-          <p>With the GALA team at DLR Berlin, I simulate how laser altimetry from JUICE can pin down Ganymede's tidal Love number and moments of inertia, including realistic instrument noise and orbit errors.</p>
-        </li>
-        <li>
-          <h3>When will a solar storm arrive?</h3>
-          <p>At INAF Catania I built a parameter-estimation framework for the drag-based model of coronal mass ejections, fitted to STEREO heliospheric images with formal uncertainties. Checked against measured arrivals, it predicts arrival times with a mean absolute error of 12.1 hours, against 12.8 hours for the ARRCAT catalogue.</p>
+        <li class="degree">
+          <img src="images/unict_mark.png" alt="University of Catania logo" width="60" height="60">
+          <h3>BSc in Mathematics</h3>
+          <p>University of Catania</p>
+          <p class="years">2017 – 2020 · 110/110</p>
         </li>
       </ul>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-h">
+      <h2 id="publications-h">Publications</h2>
+      <h3 class="subhead subhead-first">First author</h3>
+      <ol class="pubs">
+        <li>
+          <span class="when">2026</span>
+          <p><a href="papers/Macri_Casotto_2026_AA_Cassini_states_Galilean_satellites.pdf">Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles</a><br>
+          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em>, accepted October 2026 (PDF)</p>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <p><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach</a><br>
+          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em> 699, A261</p>
+        </li>
+        <li>
+          <span class="when">Under review</span>
+          <p>Parameter estimation in drag-based modeling of coronal mass ejection propagation from STEREO data<br>
+          <span class="authors">G. Macrì, P. Romano, S. Casotto, S. Guglielmino, F. Ferrente</span> · submitted to <em>The Astrophysical Journal</em></p>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Co-author</h3>
+      <ol class="pubs">
+        <li>
+          <span class="when">2026</span>
+          <p><a href="https://doi.org/10.5194/angeo-44-1075-2026">In-flight receiver calibration of the Ganymede Laser Altimeter (GALA) by passive Earth observations</a><br>
+          <span class="authors">G. Nishiyama, A. Stark, K.-D. Matz, et al. (21 authors, including G. Macrì)</span> · <em>Annales Geophysicae</em> 44, 1075</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="presentations" aria-labelledby="presentations-h">
+      <h2 id="presentations-h">Conferences and meetings</h2>
+      <ol class="pubs">
+        <li>
+          <span class="when">Sep 2026</span>
+          <p><a href="https://doi.org/10.5194/epsc2026-864">Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles</a><br>
+          <span class="authors">Europlanet Science Congress 2026, The Hague</span> · <a href="https://presentations.copernicus.org/EPSC2026/EPSC2026-864_supplement.pdf">PDF</a></p>
+        </li>
+        <li>
+          <span class="when">Feb 2026</span>
+          <p>Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles<br>
+          <span class="authors">XXI Italian Congress of Planetary Sciences, Reggio Emilia</span></p>
+        </li>
+        <li>
+          <span class="when">Dec 2025</span>
+          <p>Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles<br>
+          <span class="authors">GALA Team Meeting (online)</span></p>
+        </li>
+        <li>
+          <span class="when">Sep 2025</span>
+          <p><a href="https://doi.org/10.5194/epsc-dps2025-691">Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach</a><br>
+          <span class="authors">EPSC–DPS Joint Meeting 2025, Helsinki</span> · <a href="https://presentations.copernicus.org/EPSC-DPS2025/EPSC-DPS2025-691_supplement.pdf">PDF</a></p>
+        </li>
+        <li>
+          <span class="when">May 2025</span>
+          <p>Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach<br>
+          <span class="authors">1st Geo.X PhD Day, DLR Berlin</span></p>
+        </li>
+        <li>
+          <span class="when">Apr 2025</span>
+          <p>Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach<br>
+          <span class="authors">DLR Icy Moons Working Group, Berlin</span></p>
+        </li>
+        <li>
+          <span class="when">Feb 2025</span>
+          <p>Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach<br>
+          <span class="authors">XX Italian Congress of Planetary Sciences, Pescara</span></p>
+        </li>
+        <li>
+          <span class="when">Oct 2024</span>
+          <p>Modelling the rotation of Ganymede<br>
+          <span class="authors">GALA Science Team Meeting, DLR Berlin</span></p>
+        </li>
+      </ol>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-h">
@@ -135,61 +212,26 @@
       </ol>
     </section>
 
-    <section class="section" id="publications" aria-labelledby="publications-h">
-      <h2 id="publications-h">Publications</h2>
-      <ol class="pubs">
+    <section class="section" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <ul class="topics">
         <li>
-          <span class="when">2026</span>
-          <p><a href="papers/Macri_Casotto_2026_AA_Cassini_states_Galilean_satellites.pdf">Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles</a><br>
-          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em>, accepted October 2026 (PDF)</p>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <p><a href="https://doi.org/10.5194/angeo-44-1075-2026">In-flight receiver calibration of the Ganymede Laser Altimeter (GALA) by passive Earth observations</a><br>
-          <span class="authors">G. Nishiyama, A. Stark, K.-D. Matz, et al., including G. Macrì</span> · <em>Annales Geophysicae</em> 44, 1075</p>
+          <h3>How the Galilean moons rotate</h3>
+          <p>Io, Europa, Ganymede and Callisto always keep the same face towards Jupiter, but they wobble slightly as they go. I simulate their rotation precisely and developed a method that removes the artificial wobbles a simulation can introduce, leaving only the real ones. The result is a reference model of how each moon turns, ready to compare with what the JUICE and Europa Clipper spacecraft will measure.</p>
+          <p class="ref"><a href="papers/Macri_Casotto_2026_AA_Cassini_states_Galilean_satellites.pdf">Read the paper (PDF)</a></p>
         </li>
         <li>
-          <span class="when">2025</span>
-          <p><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach</a><br>
-          <span class="authors">G. Macrì, S. Casotto</span> · <em>Astronomy &amp; Astrophysics</em></p>
+          <h3>Ganymede's interior with machine learning</h3>
+          <p>Ganymede hides a salty ocean under its ice. I built thousands of possible models of its interior and trained a neural network to work out the thickness of the ice, the ocean and the deeper layers from the measurements JUICE will make: how the moon deforms under Jupiter's tides, how it wobbles and how it responds to Jupiter's magnetic field.</p>
+          <p class="ref"><a href="https://www.aanda.org/10.1051/0004-6361/202554481">Read the paper</a></p>
         </li>
         <li>
-          <span class="when">Under review</span>
-          <p>Parameter estimation in drag-based modeling of coronal mass ejection propagation from STEREO data<br>
-          <span class="authors">G. Macrì, P. Romano, S. Casotto</span> · AAS Journals</p>
+          <h3>Weighing Ganymede with a laser</h3>
+          <p>With the GALA team at DLR Berlin, I simulate how JUICE's laser altimeter, which measures the height of Ganymede's surface from orbit, can reveal how much the moon flexes under Jupiter's pull and how its mass is distributed inside.</p>
         </li>
-      </ol>
-
-      <h3 class="subhead">Selected talks</h3>
-      <ul class="plain">
-        <li>EPSC 2026, poster on the Cassini states of the Galilean satellites</li>
-        <li>XXI Italian Planetary Science Congress, Reggio Emilia, 2026</li>
-        <li>EPSC–DPS Joint Meeting, Helsinki, 2025</li>
-        <li>XX Italian Planetary Science Congress, Pescara, 2025</li>
-        <li>JUICE Science Working Team Meeting, ESOC Darmstadt (online), 2024</li>
-      </ul>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="education-h">
-      <h2 id="education-h">Education</h2>
-      <ul class="degrees">
-        <li class="degree">
-          <img src="images/unipd_seal.png" alt="University of Padua seal" width="60" height="60">
-          <h3>PhD in Astronomy</h3>
-          <p>University of Padua</p>
-          <p class="years">2023 – 2026</p>
-        </li>
-        <li class="degree">
-          <img src="images/unipd_seal.png" alt="University of Padua seal" width="60" height="60">
-          <h3>MSc in Mathematical Engineering</h3>
-          <p>University of Padua</p>
-          <p class="years">2021 – 2023 · 110/110 cum laude</p>
-        </li>
-        <li class="degree">
-          <img src="images/unict_mark.png" alt="University of Catania logo" width="60" height="60">
-          <h3>BSc in Mathematics</h3>
-          <p>University of Catania</p>
-          <p class="years">2017 – 2020 · 110/110</p>
+        <li>
+          <h3>When will a solar storm arrive?</h3>
+          <p>Coronal mass ejections are huge clouds of gas thrown out by the Sun. When one hits Earth it can disrupt satellites, radio and power grids. At INAF Catania I built a method that forecasts when they will arrive, using images from NASA's twin STEREO spacecraft, and that also says how confident each forecast is. Tested on past storms, it matches or improves on established forecasts.</p>
         </li>
       </ul>
     </section>
