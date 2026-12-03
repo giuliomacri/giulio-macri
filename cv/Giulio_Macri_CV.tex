@@ -1,0 +1,266 @@
+% =====================================================================
+%  Giulio Macrì — CV, "website" look
+%  Compile with XeLaTeX:   xelatex Macri_CV_web.tex
+%  Needs the folders  fonts/  (Bricolage Grotesque + Source Serif 4, OFL)
+%  and  img/  next to it.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------- Fonts
+\setmainfont{Serif-Regular}[Path=fonts/, Extension=.ttf, Ligatures=TeX,
+  ItalicFont=Serif-Italic, BoldFont=Serif-SemiBold, BoldItalicFont=Serif-SemiBoldItalic]
+\newfontfamily\dreg{Display-Regular}[Path=fonts/, Extension=.ttf, Ligatures=TeX]
+\newfontfamily\dsemi{Display-SemiBold}[Path=fonts/, Extension=.ttf, Ligatures=TeX]
+\newfontfamily\dbold{Display-Bold}[Path=fonts/, Extension=.ttf, Ligatures=TeX]
+\newfontfamily\dxb{Display-ExtraBold}[Path=fonts/, Extension=.ttf, Ligatures=TeX]
+
+% ---------------------------------------------------------------- Colours (same as style.css)
+\definecolor{night}{HTML}{141C30}
+\definecolor{night2}{HTML}{1D2841}
+\definecolor{ice}{HTML}{EEF2F3}
+\definecolor{paper}{HTML}{F8FAFA}
+\definecolor{ink}{HTML}{1A2233}
+\definecolor{muted}{HTML}{566173}
+\definecolor{rule}{HTML}{CBD3D8}
+\definecolor{sulfur}{HTML}{E0B23A}
+\definecolor{link}{HTML}{275A8C}
+\definecolor{onnight}{HTML}{E8ECF2}
+\definecolor{onnightmuted}{HTML}{A3ADC0}
+\definecolor{orbit}{HTML}{3A4763}
+\definecolor{orcidgreen}{HTML}{A6CE39}
+
+\definecolor{cD9C6A5}{HTML}{D9C6A5}
+\definecolor{cE9DCC2}{HTML}{E9DCC2}
+\definecolor{cB98A5E}{HTML}{B98A5E}
+\definecolor{cE6D6B8}{HTML}{E6D6B8}
+\definecolor{cC79A6A}{HTML}{C79A6A}
+\definecolor{cEFE3CB}{HTML}{EFE3CB}
+\definecolor{cA97A52}{HTML}{A97A52}
+\definecolor{cE8C872}{HTML}{E8C872}
+\definecolor{cD9D2C4}{HTML}{D9D2C4}
+\definecolor{cA99F92}{HTML}{A99F92}
+\definecolor{c86796B}{HTML}{86796B}
+
+\hypersetup{pdftitle={Giulio Macrì — CV}, pdfauthor={Giulio Macrì}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagecolor{ice}
+\color{ink}
+
+\newcommand{\me}{\textbf{G.~Macrì}}
+\newcommand{\body}{\fontsize{9.6}{13.4}\selectfont\RaggedRight}
+
+% ---------------------------------------------------------------- Section heading: rule above, display bold
+\newcommand{\sect}[1]{%
+  \par\vspace{0.5em}%
+  {\color{rule}\rule{\linewidth}{0.5pt}}\par\vspace{0.45em}%
+  {\dbold\fontsize{16}{18}\selectfont\color{ink}#1}\par\vspace{0.5em}}
+
+% ---------------------------------------------------------------- Rail entries (date | logo | text)
+\newlength{\railw}\setlength{\railw}{3.75cm}
+\newlength{\logow}\setlength{\logow}{1.25cm}
+\newcommand{\when}[1]{{\dreg\fontsize{8.8}{11}\selectfont\color{muted}#1}}
+
+% \job{logo}{date}{title}{organisation}{note}
+\newcommand{\job}[5]{%
+  \par\vspace{0.75em}%
+  \noindent\begin{tabular}{@{}p{\railw}@{}p{\logow}@{}p{\dimexpr\linewidth-\railw-\logow\relax}@{}}
+    \when{#2} &
+    \if\relax\detokenize{#1}\relax\else\raisebox{-0.78cm}[0pt][0pt]{\includegraphics[height=0.95cm,width=0.95cm,keepaspectratio]{#1}}\fi &
+    {\dsemi\fontsize{11.4}{14}\selectfont\color{ink}#3}\par
+    {\fontsize{9.4}{12.6}\selectfont\color{muted}#4}%
+    \if\relax\detokenize{#5}\relax\else\par{\fontsize{9}{12.2}\selectfont\color{muted}#5}\fi
+  \end{tabular}\par}
+
+\newcommand{\subsect}[1]{\par\vspace{0.4em}{\dsemi\fontsize{11.4}{14}\selectfont\color{ink}#1}\par\vspace{-0.1em}}
+% \pub{year}{title}{authors}{venue}{status}
+\newcommand{\pub}[5]{%
+  \par\vspace{0.3em}%
+  \noindent\begin{tabular}{@{}p{\railw}@{}p{\dimexpr\linewidth-\railw\relax}@{}}
+    \when{#1} &
+    {\dsemi\fontsize{10.4}{13.4}\selectfont\color{link}\RaggedRight #2}%
+    \if\relax\detokenize{#3#4}\relax\else\par{\fontsize{9}{12.2}\selectfont\color{muted}\RaggedRight #3\ \,\textit{#4}%
+    \if\relax\detokenize{#5}\relax\else, {\upshape\fontsize{9}{12.2}\selectfont\color{muted}#5}\fi}\fi
+  \end{tabular}\par}
+
+\newcommand{\ol}[2]{\href{#1}{#2}}
+% \actc{rail}{title}{detail}: compact, title and detail on one line
+\newcommand{\actc}[3]{%
+  \par\vspace{0.18em}%
+  \noindent\begin{tabular}{@{}p{\railw}@{}p{\dimexpr\linewidth-\railw\relax}@{}}
+    \when{#1} &
+    {\dsemi\fontsize{10}{13}\selectfont\color{ink}#2}\hspace{0.6em}{\fontsize{9}{12.4}\selectfont\color{muted}#3}
+  \end{tabular}\par}
+% \act{rail}{title}{detail}
+\newcommand{\act}[3]{%
+  \par\vspace{0.35em}%
+  \noindent\begin{tabular}{@{}p{\railw}@{}p{\dimexpr\linewidth-\railw\relax}@{}}
+    \when{#1} &
+    {\dsemi\fontsize{10.4}{13.4}\selectfont\color{ink}\RaggedRight #2}%
+    \if\relax\detokenize{#3}\relax\else\par{\fontsize{9.2}{12.4}\selectfont\color{muted}\RaggedRight #3}\fi
+  \end{tabular}\par}
+
+% ---------------------------------------------------------------- Skills grid: two columns of definitions
+\newlength{\colw}\AtBeginDocument{\setlength{\colw}{\dimexpr(\textwidth-1.2cm)/2\relax}}
+\newcommand{\skillcell}[2]{%
+  \begin{minipage}[t]{\colw}
+    \vspace{0.85em}
+    {\dsemi\fontsize{11.4}{14}\selectfont\color{ink}#1}\par\vspace{0.12em}
+    {\fontsize{9.3}{12.8}\selectfont\color{muted}\RaggedRight #2}\par\vspace{0.1em}
+  \end{minipage}}
+\newcommand{\skillrow}[4]{%
+  \par\noindent\skillcell{#1}{#2}\hspace{1.2cm}\skillcell{#3}{#4}\par}
+
+% ---------------------------------------------------------------- Education panels
+\newcommand{\degree}[6]{% x, logo, title, place, years, thesis
+  \node[anchor=north west, draw=rule, fill=paper, rounded corners=5pt, line width=0.5pt,
+        inner xsep=0.4cm, inner ysep=0.38cm, text width=4.78cm, minimum height=6.05cm, align=left]
+    at (#1,0) {%
+      \includegraphics[height=0.95cm,width=0.95cm,keepaspectratio]{#2}\par\vspace{0.45em}%
+      {\dbold\fontsize{12.6}{14.4}\selectfont\color{ink}#3}\par\vspace{0.3em}%
+      {\fontsize{9.8}{12.4}\selectfont\color{ink}#4}\par%
+      {\dreg\fontsize{8.6}{11}\selectfont\color{muted}#5}\par\vspace{0.55em}%
+      {\fontsize{8.9}{12}\selectfont\color{muted}\RaggedRight #6}};}
+
+% ---------------------------------------------------------------- Plain list with sulfur marks
+\newcommand{\sq}{\raisebox{0.12em}{\tikz\fill[sulfur] (0,0) rectangle (0.16cm,0.16cm);}\ \ }
+
+% ---------------------------------------------------------------- Small icons for the footer
+\newcommand{\icoh}{0.36cm}
+\newcommand{\icoMail}{\tikz[baseline=-0.5ex]{\draw[onnight, line width=0.7pt, rounded corners=0.6pt] (0,-0.12) rectangle (0.4,0.12); \draw[onnight, line width=0.7pt] (0,0.12) -- (0.2,-0.04) -- (0.4,0.12);}}
+\newcommand{\icoPhone}{\tikz[baseline=-0.5ex]{\draw[onnight, line width=0.7pt, rounded corners=1.2pt] (-0.09,-0.15) rectangle (0.09,0.15); \draw[onnight, line width=0.7pt] (-0.03,-0.09) -- (0.03,-0.09);}}
+\newcommand{\icoPin}{\tikz[baseline=-0.5ex]{\draw[onnightmuted, line width=0.7pt] (0,-0.15) -- (-0.075,0.01) arc (200:-20:0.08) -- cycle; \fill[onnightmuted] (0,0.045) circle (0.03);}}
+\newcommand{\icoLinkedIn}{\tikz[baseline=-0.5ex]{\fill[onnight, rounded corners=0.8pt] (-0.15,-0.15) rectangle (0.15,0.15); \node[font=\dbold\fontsize{5.4}{5.4}\selectfont, text=night, inner sep=0, anchor=center] at (0,-0.01) {in};}}
+\newcommand{\icoGitHub}{\raisebox{-0.5ex}{\includegraphics[height=\icoh]{img/github.pdf}}}
+\newcommand{\icoOrcid}{\raisebox{-0.5ex}{\includegraphics[height=0.34cm]{img/orcid.pdf}}}
+
+% ---------------------------------------------------------------- Page backgrounds
+\newcommand{\footerband}{%
+      \fill[night] (current page.south west) rectangle ($(current page.south east)+(0,1.05cm)$);
+      \node[anchor=west, inner sep=0, text width=17.4cm, align=justify, text=onnight,
+            font=\dreg\fontsize{8.4}{11}\selectfont]
+        at ($(current page.south west)+(1.8cm,0.52cm)$)
+        {\icoMail\ \href{mailto:giuliomacri@hotmail.it}{giuliomacri@hotmail.it}\hfill
+         \icoGitHub\ \href{https://giuliomacri.github.io/giulio-macri/}{giuliomacri.github.io/giulio-macri}\hfill
+         \icoLinkedIn\ \href{https://www.linkedin.com/in/giuliomacri/}{linkedin.com/in/giuliomacri}\hfill
+         \icoOrcid\ \href{https://orcid.org/0009-0006-1219-2099}{0009-0006-1219-2099}};}
+
+\newcommand{\pageone}{%
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \coordinate (nw) at (current page.north west);
+      \fill[night] (nw) rectangle ($(current page.north east)+(0,-7.3cm)$);
+      \begin{scope}
+        \clip (nw) rectangle ($(current page.north east)+(0,-7.2cm)$);
+        \shade[inner color=night2, outer color=night] ($(nw)+(15.6cm,-3.3cm)$) circle (8cm);
+      \end{scope}
+      % portrait in a circular frame
+      \begin{scope}
+        \clip ($(nw)+(15.6cm,-3.3cm)$) circle (2.1cm);
+        \node at ($(nw)+(15.6cm,-3.3cm)$) {\includegraphics[width=4.2cm]{img/photo.jpg}};
+      \end{scope}
+      \draw[sulfur, line width=2pt] ($(nw)+(15.6cm,-3.3cm)$) circle (2.1cm);
+      % name, lede, role
+      \node[anchor=north west, text=onnight, inner sep=0, font=\dxb\fontsize{46}{43}\selectfont, align=left]
+        at ($(nw)+(1.8cm,-1.0cm)$) {Giulio\\Macrì};
+      \node[anchor=north west, text=onnight, inner sep=0, text width=9cm, align=left, font=\fontsize{13.5}{18.5}\selectfont]
+        at ($(nw)+(1.8cm,-4.3cm)$) {Planetary scientist and\\applied mathematician};
+      \node[anchor=north west, text=onnightmuted, inner sep=0, text width=9cm, align=left, font=\fontsize{9.6}{13.4}\selectfont]
+        at ($(nw)+(1.8cm,-6.08cm)$) {PhD in Astronomy, University of Padua. Associate member of the GALA team on ESA's Juice mission.};
+      % contact block, right under the photo
+      \node[anchor=north east, inner sep=0, align=left, text=onnight, font=\dreg\fontsize{9}{11}\selectfont]
+        at ($(nw)+(19.2cm,-5.7cm)$)
+        {\begin{tabular}{@{}c@{\hspace{0.2cm}}l@{}}
+          \makebox[0.42cm][c]{\icoMail} & \href{mailto:giuliomacri@hotmail.it}{giuliomacri@hotmail.it}\\[0.28em]
+          \makebox[0.42cm][c]{\icoPhone} & +39 340 768 8300\\[0.28em]
+          \makebox[0.42cm][c]{\icoPin} & \textcolor{onnightmuted}{Catania, Italy. Open to relocation and remote work.}
+        \end{tabular}};
+      \footerband
+    \end{tikzpicture}}}
+
+\newcommand{\pagetwo}{%
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[night] (current page.north west) rectangle ($(current page.north east)+(0,-1.3cm)$);
+      \node[anchor=west, text=onnight, inner sep=0, font=\dbold\fontsize{11}{13}\selectfont]
+        at ($(current page.north west)+(1.8cm,-0.65cm)$) {Giulio Macrì};
+      \node[anchor=east, text=onnightmuted, inner sep=0, font=\dreg\fontsize{8.6}{11}\selectfont]
+        at ($(current page.north east)+(-1.8cm,-0.65cm)$) {Curriculum vitae, page 2};
+      \footerband
+    \end{tikzpicture}}}
+
+\begin{document}
+
+% =====================================================================
+%  PAGE 1
+% =====================================================================
+\pageone
+\vspace*{6.5cm}
+
+\sect{Profile}
+{\fontsize{10.6}{15}\selectfont\RaggedRight I model the rotation and interior structure of Jupiter's moons, combining numerical simulation, parameter estimation and machine learning. My PhD included research stays at DLR in Berlin and INAF in Catania, and I applied the same methods to solar-storm forecasting. My results are published in peer-reviewed journals. I am now looking to apply these methods in industry.\par\vspace{0.55em}{\dreg\fontsize{9}{12}\selectfont\color{muted}Languages: Italian (native), English (C1)}\par}
+
+\vspace{0.7cm}
+\sect{Education}
+\job{img/unipd_seal.png}{2023 -- 2026}{PhD in Astronomy}{University of Padua}{Thesis: \emph{Rotation and Interior Structure of the Galilean Satellites: Dynamical Modelling and Parameter Estimation for the Juice Era}}
+\job{img/unipd_seal.png}{2021 -- 2023}{MSc in Mathematical Engineering}{University of Padua \ \textbullet\ \ 110/110 cum laude}{Thesis: \emph{Periodic Orbits in the Circular Restricted Three-Body Problem and Transfers from the Lunar Gateway to Lunar Repeating Ground Track Orbits}}
+\job{img/unict_mark.png}{2017 -- 2020}{BSc in Mathematics}{University of Catania \ \textbullet\ \ 110/110}{Thesis: \emph{Knight's Tour on the Chessboard: an Endgame Study and Hamiltonian Circuits}}
+
+
+\vspace{0.7cm}
+\sect{Experience}
+\job{img/inaf_mark.png}{Dec 2025 -- May 2026}{Guest Researcher}{INAF -- Astrophysical Observatory of Catania}{}
+\job{img/dlr_mark.png}{Feb -- Aug 2025}{Guest Researcher}{DLR Institute of Space Research, Planetary Geodesy, Berlin}{}
+\job{img/juice_mark.png}{Since 2024}{Associate Member, GALA Science Team}{Ganymede Laser Altimeter, ESA Juice mission}{Also Juice Working Groups JWG1 and JWG5.}
+
+% =====================================================================
+%  PAGE 2
+% =====================================================================
+\newpage
+\newgeometry{left=1.8cm,right=1.8cm,top=1.0cm,bottom=1.15cm}
+\pagetwo
+\vspace*{0cm}
+
+\sect{Publications}
+\subsect{First author}
+\pub{2026}{\href{https://giuliomacri.github.io/giulio-macri/papers/Macri_Casotto_2026_AA_Cassini_states_Galilean_satellites.pdf}{Cassini states and librations of the Galilean satellites: a numerical approach in Euler angles}}{\me, S.~Casotto}{Astronomy \& Astrophysics}{accepted 19 October 2026}
+\pub{2025}{\href{https://www.aanda.org/10.1051/0004-6361/202554481}{Enforcing multiple constraints on the interior structure of Ganymede: a machine learning approach}}{\me, S.~Casotto}{Astronomy \& Astrophysics, 699, A261}{}
+\pub{Under review}{Parameter estimation in drag-based modeling of coronal mass ejection propagation from STEREO data}{\me, P.~Romano, S.~Casotto, S.~Guglielmino, F.~Ferrente}{The Astrophysical Journal}{}
+\subsect{Co-author}
+\pub{2026}{\href{https://doi.org/10.5194/angeo-44-1075-2026}{In-flight receiver calibration of the Ganymede Laser Altimeter (GALA) by passive Earth observations}}{G.~Nishiyama, A.~Stark, K.-D.~Matz, et al., incl.\ \me}{Annales Geophysicae, 44, 1075}{}
+\subsect{Peer review}
+\pub{2025}{Referee for Icarus}{Journal of the AAS Division for Planetary Sciences, published by Elsevier}{}{}
+
+\sect{Skills}
+\skillrow{Machine learning}{Neural networks for inverse problems, trained on large synthetic datasets.}
+         {Parameter estimation}{Differential correction, batch least squares, covariance analysis and uncertainty quantification.}
+\skillrow{Simulation}{N-body and three-body dynamics, rigid-body rotation, numerical integration of nonlinear ODEs.}
+         {Modelling and validation}{Models built from first principles and validated against independent data and published results.}
+\skillrow{Solid mechanics}{Finite-element analysis of structures and materials.}
+         {Fluid mechanics}{Finite-element simulation of incompressible flows (Navier--Stokes), validated on benchmark problems.}
+\skillrow{Data analysis}{Large datasets such as planetary ephemerides and spacecraft observations; frequency analysis.}
+         {Tools}{MATLAB, Python, Git, LaTeX; Fusion 360 and other CAD software, Blender.}
+
+\sect{Conferences}
+\actc{2025, 2026}{Europlanet Science Congress (EPSC)}{\ol{https://doi.org/10.5194/epsc-dps2025-691}{Helsinki (2025)}, \ol{https://doi.org/10.5194/epsc2026-864}{The Hague (2026)}.}
+\actc{2025, 2026}{Italian National Congress of Planetary Sciences}{\ol{https://www.scienzeplanetarie.it/N125/xx-congresso-nazionale-di-scienze-planetarie.html}{Pescara (2025)}, \ol{https://www.scienzeplanetarie.it/586/congresso-sisp-2026.html}{Reggio Emilia (2026)}.}
+\actc{2024, 2025}{GALA Science Team meetings, DLR Icy Moons Working Group}{Berlin (2024, 2025).}
+
+\sect{Outreach}
+\actc{2026}{\ol{https://www.campionatiastronomia.it/}{Italian Astronomy Olympiad}}{Catania. Committee member, interregional round.}
+\actc{2025, 2026}{INAF stand, Catania}{\ol{https://www.oact.inaf.it/2026/05/29/linaf-a-etna-comics-2026/}{Etna Comics (2026)}, \ol{https://www.sharper-night.it/event-organizer/inaf-osservatorio-astrofisico-di-catania/}{European Researchers' Night (2025, 2026)}.}
+\actc{2025}{\ol{https://www.dlr.de/de/aktuelles/nachrichten/2025/lange-nacht-der-wissenschaften-in-berlin}{Lange Nacht der Wissenschaften}}{Berlin. Presented the GALA instrument.}
+\actc{2024}{\ol{https://www.astronomiacastellaro.eng.oapd.inaf.it/the-program/laboratory}{Festival di Astronomia}}{Castellaro Lagusello. Designed a multisensory workshop.}
+
+\end{document}
