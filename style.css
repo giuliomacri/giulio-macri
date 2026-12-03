@@ -109,6 +109,10 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: 1.05rem;
 }
 
+.role-row { display: flex; align-items: center; gap: 1rem; max-width: 50ch; }
+.role-row .role { margin: 0; }
+.role-logo { flex: none; width: 56px; height: 56px; border-radius: 50%; }
+
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
 .btn {
@@ -233,6 +237,19 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
 .plain { list-style: none; margin: 0; padding: 0; }
 .plain li { padding: .3rem 0; }
 
+/* Skills: two columns of short definitions */
+.skills-lead { font-size: 1.2rem; line-height: 1.55; margin-bottom: 2rem; }
+#skills > .skills { max-width: none; }
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4rem);
+  margin: 0;
+}
+.skills > div { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
+.skills dt { font-family: var(--display); font-weight: 650; font-size: 1.15rem; margin-bottom: .25rem; }
+.skills dd { margin: 0; color: var(--muted); }
+
 /* Education: one panel per degree, like the first version of the site */
 #education > .degrees { max-width: none; }
 .degrees {
@@ -309,6 +326,7 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
 }
 
 @media (max-width: 560px) {
+  .skills { grid-template-columns: 1fr; }
   body { font-size: 1.05rem; }
   .nav ul { display: none; }
   .timeline li, .pubs li { grid-template-columns: 1fr; gap: .25rem; }
