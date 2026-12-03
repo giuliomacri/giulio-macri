@@ -288,16 +288,6 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
   margin-bottom: 1rem;
 }
 .contact p { color: var(--on-night-muted); }
-.email {
-  display: inline-block;
-  font-family: var(--display);
-  font-size: clamp(1.3rem, 3.4vw, 2.25rem);
-  font-weight: 600;
-  color: var(--sulfur);
-  margin: 1.75rem 0 2rem;
-  word-break: break-all;
-}
-.email:hover { color: #ecc55c; }
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -307,7 +297,11 @@ h3 { font-size: 1.2rem; font-weight: 650; margin-bottom: .4rem; }
   font-family: var(--display);
   color: var(--on-night-muted);
 }
-.links a { color: var(--on-night); }
+.links { margin: 1.75rem 0 0; }
+.links a { color: var(--on-night); display: inline-flex; align-items: center; gap: .55rem; }
+.links a:hover { color: #fff; }
+.links-plain { margin-top: .9rem; }
+.ico { width: 1.2em; height: 1.2em; flex: none; }
 .copy { margin-top: 4rem; font-size: .85rem; }
 
 /* ---------- Small screens ---------- */
