@@ -145,17 +145,20 @@ a:hover { text-decoration-thickness: 2px; }
 .sky .moon.near .moon-label { opacity: 0; }
 .sky .readout { text-anchor: start; font-variant-numeric: tabular-nums; }
 
-.scene-dots { display: flex; justify-content: center; gap: .15rem; margin-top: .35rem; }
+/* Scene switch: a page control like Apple's, the current scene drawn as a longer pill */
+.scene-dots { display: flex; justify-content: center; gap: .35rem; margin-top: 1rem; }
 .scene-dots button {
-  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  height: 28px; min-width: 28px; padding: 0 4px; border: 0; background: none; cursor: pointer;
   display: grid; place-items: center;
 }
 .scene-dots button::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--on-night-muted); transition: background-color .2s, box-shadow .2s;
+  content: ""; width: 10px; height: 10px; border-radius: 5px;
+  background: rgba(163, 173, 192, .45);
+  transition: width .3s ease, background-color .3s ease;
 }
-.scene-dots button:hover::before { box-shadow: inset 0 0 0 1.5px var(--on-night); }
-.scene-dots button[aria-pressed="true"]::before { background: var(--sulfur); box-shadow: inset 0 0 0 1.5px var(--sulfur); }
+.scene-dots button:hover::before { background: rgba(232, 236, 242, .75); }
+.scene-dots button[aria-pressed="true"]::before { width: 28px; background: var(--sulfur); }
+@media (prefers-reduced-motion: reduce) { .scene-dots button::before { transition: none; } }
 
 .orrery-wrap figcaption {
   color: var(--on-night-muted);
