@@ -589,15 +589,31 @@
   })();
 
   // The two dots under the animation switch between the moons and the solar storm.
+  // The scenes alternate on their own until a visitor picks one.
   (function () {
-    const dots = document.querySelectorAll('.scene-dots button');
-    dots.forEach(b => b.addEventListener('click', () => {
-      const scene = b.dataset.scene;
-      dots.forEach(d => d.setAttribute('aria-pressed', String(d === b)));
+    const AUTO_MS = 8000;              // time on each scene: one storm reaches Earth in about 5 s
+    const dots = [...document.querySelectorAll('.scene-dots button')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = null, picked = false;
+    function show(scene) {
+      dots.forEach(d => d.setAttribute('aria-pressed', String(d.dataset.scene === scene)));
       document.querySelectorAll('.scenes .sky').forEach(s => s.classList.toggle('off', s.id !== scene));
       document.querySelectorAll('[data-caption]').forEach(c => { c.hidden = c.dataset.caption !== scene; });
       if (scene === 'cme') window.cmeScene.start(); else window.cmeScene.stop();
-    }));
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (picked || still.matches || document.hidden) return;
+      timer = setTimeout(() => {
+        const i = dots.findIndex(d => d.getAttribute('aria-pressed') === 'true');
+        show(dots[(i + 1) % dots.length].dataset.scene);
+        schedule();
+      }, AUTO_MS);
+    }
+    dots.forEach(b => b.addEventListener('click', () => { picked = true; clearTimeout(timer); show(b.dataset.scene); }));
+    document.addEventListener('visibilitychange', schedule);
+    still.addEventListener('change', schedule);
+    schedule();
   })();
   </script>
 </body>
