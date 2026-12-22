@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-12-22">
+  <link rel="stylesheet" href="style.css?v=2026-12-22b">
 </head>
 <body>
 
@@ -47,7 +47,8 @@
       </div>
 
       <figure class="orrery-wrap">
-        <svg id="orrery" viewBox="-305 -125 610 250" role="img" aria-labelledby="orrery-title orrery-desc">
+        <div class="scenes">
+        <svg id="orrery" class="sky" viewBox="-305 -125 610 250" role="img" aria-labelledby="orrery-title orrery-desc">
           <title id="orrery-title">The Galilean moons orbiting Jupiter</title>
           <desc id="orrery-desc">Io, Europa and Ganymede circle Jupiter locked in a 1:2:4 orbital resonance, with Callisto further out.</desc>
           <defs>
@@ -77,7 +78,37 @@
           </g>
           <g id="front"></g>
         </svg>
-        <figcaption>The Galilean moons in their real 1:2:4 resonance, sped up 19,000×.</figcaption>
+        <svg id="cme" class="sky off" viewBox="-305 -125 610 250" role="img" aria-labelledby="cme-title cme-desc">
+          <title id="cme-title">A solar storm crossing the inner Solar System</title>
+          <desc id="cme-desc">A coronal mass ejection leaves the Sun and slows down in the solar wind on its way out, while STEREO-A and STEREO-B watch it from the side; the dashed lines are their lines of sight to its front.</desc>
+          <defs>
+            <radialGradient id="sun-disk" cx=".42" cy=".4" r=".7">
+              <stop offset="0" stop-color="#fff3c8"/>
+              <stop offset=".45" stop-color="#f6c453"/>
+              <stop offset="1" stop-color="#d9772b"/>
+            </radialGradient>
+            <radialGradient id="sun-glow">
+              <stop offset=".35" stop-color="#f6c453" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g id="cme-orbits"></g>
+          <g id="cme-behind"></g>
+          <circle r="46" fill="url(#sun-glow)"/>
+          <circle r="22" fill="url(#sun-disk)"/>
+          <g id="cme-front"></g>
+          <text id="cme-speed" class="moon-label readout" x="-300" y="104"></text>
+          <text id="cme-wind" class="moon-label readout" x="-300" y="119"></text>
+        </svg>
+        </div>
+        <div class="scene-dots" role="group" aria-label="Animation">
+          <button type="button" data-scene="orrery" aria-pressed="true" aria-label="Show the Galilean moons"></button>
+          <button type="button" data-scene="cme" aria-pressed="false" aria-label="Show a solar storm"></button>
+        </div>
+        <figcaption>
+          <span data-caption="orrery">The Galilean moons in their real 1:2:4 resonance, sped up 19,000×.</span>
+          <span data-caption="cme" hidden>A solar storm slowed by the solar wind, as in the drag-based model, sped up 54,000×.</span>
+        </figcaption>
       </figure>
     </div>
   </header>
@@ -331,7 +362,7 @@
     <p>For research collaborations, talks or contract work in scientific computing and AI evaluation.</p>
     <ul class="links">
       <li><a href="mailto:giuliomacri@hotmail.it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 6.5 12 13.5l9.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>giuliomacri@hotmail.it</a></li>
-      <li><a href="mailto:giulio.macri.phd@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 6.5 12 13.5l9.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>giulio.macri.phd@gmail.com</a></li>
+      <li><a href="mailto:giulio.macri.phd@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 8.6v4.9c0 1.5 1 2.5 2.4 2.5s2.6-1.1 2.6-3.8A8.6 8.6 0 1 0 17 19.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>giulio.macri.phd@gmail.com</a></li>
       <li><a href="https://github.com/giuliomacri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>github.com/giuliomacri</a></li>
       <li><a href="https://www.linkedin.com/in/giuliomacri/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="3.5" fill="currentColor"/><path fill="#141c30" d="M5.6 9.6h2.9v8.9H5.6zM7.05 5.2a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.2 9.6h2.8v1.2c.4-.75 1.4-1.45 2.85-1.45 3 0 3.55 1.95 3.55 4.5v4.65h-2.9v-4.1c0-1-.02-2.25-1.4-2.25-1.4 0-1.6 1.05-1.6 2.2v4.15h-2.9z"/></svg>linkedin.com/in/giuliomacri</a></li>
       <li><a href="https://orcid.org/0009-0006-1219-2099"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#a6ce39" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>0009-0006-1219-2099</a></li>
@@ -416,6 +447,157 @@
       if (document.hidden) cancelAnimationFrame(raf); else run();
     });
     run();
+  })();
+
+  // A coronal mass ejection crossing the inner Solar System, seen like the orrery above.
+  // The front moves as in the drag-based model: r(t) = r0 + w t + ln(1 + γ (v0 − w) t) / γ.
+  (function () {
+    const svg = document.getElementById('cme');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs, parent) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    };
+    const tilt = 0.36, AU = 270;          // same flattening as the orrery; 1 AU = 270 units
+    const daySeconds = 1.6;               // one day takes 1.6 s on screen (54,000x)
+    const KMS = 86400 / 1.496e8;          // 1 km/s in AU per day
+    const rad = Math.PI / 180;
+    const P = (r, lam) => [r * AU * Math.cos(lam), r * AU * tilt * Math.sin(lam)];
+    const orbitsG = svg.querySelector('#cme-orbits');
+    const behind = svg.querySelector('#cme-behind');
+    const front = svg.querySelector('#cme-front');
+
+    const planets = [
+      { name: 'Mercury', a: 0.387, P: 87.97,  r: 4,   fill: '#a39d92', lon: 205 },
+      { name: 'Venus',   a: 0.723, P: 224.7,  r: 6,   fill: '#d8c69c', lon: 150 },
+      { name: 'Earth',   a: 1,     P: 365.25, r: 6.5, fill: '#5b8fd8', lon: 10 }
+    ];
+    // STEREO-A ahead of Earth, STEREO-B behind, as in early 2011
+    const craft = [
+      { name: 'STEREO-A', a: 0.96, dlon: 87,  square: true, fill: '#5aa2e6' },
+      { name: 'STEREO-B', a: 1.04, dlon: -94, square: false, fill: '#e47a4b' }
+    ];
+
+    planets.forEach(p => {
+      mk('ellipse', { rx: p.a * AU, ry: p.a * AU * tilt, class: 'orbit' }, orbitsG);
+      p.el = mk('g', { class: 'moon' }, front);
+      mk('circle', { r: p.r, fill: p.fill }, p.el);
+      if (p.name === 'Earth') p.ring = mk('circle', { r: p.r + 5, class: 'mark-ring', opacity: 0 }, p.el);
+      mk('text', { y: -p.r - 7, class: 'moon-label' }, p.el).textContent = p.name;
+    });
+    craft.forEach(c => {
+      c.el = mk('g', { class: 'moon' }, front);
+      if (c.square) mk('rect', { x: -3.5, y: -3.5, width: 7, height: 7, fill: c.fill }, c.el);
+      else mk('circle', { r: 4, fill: c.fill }, c.el);
+      mk('text', { y: -11, class: 'moon-label' }, c.el).textContent = c.name;
+    });
+
+    // the storm: a cone from the Sun, its front, the apex and the two lines of sight
+    const storm = mk('g', {}, front);
+    const cone = mk('path', { fill: '#e0b23a', 'fill-opacity': 0.13 }, storm);
+    const glow = mk('path', { fill: 'none', stroke: '#e0b23a', 'stroke-width': 7, 'stroke-opacity': 0.22, 'stroke-linecap': 'round' }, storm);
+    const edge = mk('path', { fill: 'none', stroke: '#e0b23a', 'stroke-width': 2, 'stroke-linecap': 'round' }, storm);
+    const sight = craft.map(() => mk('line', { stroke: '#a3adc0', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.75 }, storm));
+    const apex = mk('circle', { r: 2.6, fill: '#e0b23a' }, storm);
+    const tag = mk('text', { class: 'moon-label moon-label-mark' }, storm);
+    tag.textContent = 'CME';
+    const speedT = svg.querySelector('#cme-speed'), windT = svg.querySelector('#cme-wind');
+
+    const lonOf = (p, days) => (p.lon + 360 * days / p.P) * rad;
+    const earthLon = days => lonOf(planets[2], days);
+
+    let cme = null;
+    function launch(days, first) {
+      const e = earthLon(days) / rad;
+      const aim = first ? e + 6 : Math.random() < 0.6 ? e + (Math.random() - 0.5) * 50 : e + (Math.random() - 0.5) * 200;
+      const g = (0.5 + Math.random() * 1.5) * 1e-7 * 1.496e8;   // drag parameter, per AU
+      cme = { t0: days, lam: aim * rad, hw: (25 + Math.random() * 20) * rad,
+              v0: (first ? 1100 : 650 + Math.random() * 1100) * KMS, w: (330 + Math.random() * 140) * KMS,
+              g, r0: 0.1, hit: null };
+    }
+    function front_r(c, t) { return c.r0 + c.w * t + Math.log(1 + c.g * (c.v0 - c.w) * t) / c.g; }
+    function front_v(c, t) { return c.w + (c.v0 - c.w) / (1 + c.g * (c.v0 - c.w) * t); }
+    const arc = (r, a, b, n) => {
+      const pts = [];
+      for (let i = 0; i <= n; i++) pts.push(P(r, a + (b - a) * i / n));
+      return pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+    };
+    const fmt = v => Math.round(v / KMS).toLocaleString('en-US') + ' km/s';
+
+    function place(days) {
+      // planets and spacecraft; the far side of their orbits goes behind the Sun
+      const put = (o, x, y) => {
+        o.el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+        const target = y < 0 ? behind : front;
+        if (o.el.parentNode !== target) target.insertBefore(o.el, storm.parentNode === target ? storm : null);
+        o.el.classList.toggle('near', Math.abs(x) < 32 && Math.abs(y) < 28);
+      };
+      planets.forEach(p => { const [x, y] = P(p.a, lonOf(p, days)); p.x = x; p.y = y; put(p, x, y); });
+      const eL = earthLon(days);
+      craft.forEach(c => { const [x, y] = P(c.a, eL + c.dlon * rad); c.x = x; c.y = y; put(c, x, y); });
+
+      if (!cme || days - cme.t0 > cme.end + 1.2) launch(days, !cme);
+      const t = days - cme.t0, r = front_r(cme, t), v = front_v(cme, t);
+      if (r > 1.25 && cme.end == null) cme.end = t;
+      const fade = Math.max(0, Math.min(1, (1.25 - r) / 0.25));
+      storm.setAttribute('opacity', fade.toFixed(3));
+      const a = cme.lam - cme.hw, b = cme.lam + cme.hw;
+      cone.setAttribute('d', 'M0 0' + arc(r, a, b, 28).replace('M', 'L') + 'Z');
+      glow.setAttribute('d', arc(r, a, b, 28));
+      edge.setAttribute('d', arc(r, a, b, 28));
+      const [ax, ay] = P(r, cme.lam);
+      apex.setAttribute('cx', ax.toFixed(1)); apex.setAttribute('cy', ay.toFixed(1));
+      tag.setAttribute('x', (ax + 14 * Math.cos(cme.lam)).toFixed(1));
+      tag.setAttribute('y', (ay + 14 * tilt * Math.sin(cme.lam) + (Math.sin(cme.lam) > 0 ? 12 : -6)).toFixed(1));
+      craft.forEach((c, i) => {
+        sight[i].setAttribute('x1', c.x.toFixed(1)); sight[i].setAttribute('y1', c.y.toFixed(1));
+        sight[i].setAttribute('x2', ax.toFixed(1)); sight[i].setAttribute('y2', ay.toFixed(1));
+      });
+      // the storm is drawn behind the Sun when its apex is on the far side
+      const layer = ay < 0 ? behind : front;
+      if (storm.parentNode !== layer) layer.appendChild(storm);
+      speedT.textContent = fade > 0 ? 'CME front ' + fmt(v) : '';
+      windT.textContent = fade > 0 ? 'Solar wind ' + fmt(cme.w) : '';
+
+      // Earth lights up when a front that covers it reaches 1 AU
+      if (cme.hit == null && r >= 1) {
+        const d = Math.atan2(Math.sin(eL - cme.lam), Math.cos(eL - cme.lam));
+        cme.hit = Math.abs(d) <= cme.hw ? days : false;
+      }
+      const since = cme.hit ? days - cme.hit : Infinity;
+      planets[2].ring.setAttribute('opacity', since < 1.6 ? (1 - since / 1.6).toFixed(3) : 0);
+    }
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let start = null, raf = null, on = false;
+    function frame(ts) {
+      if (start === null) start = ts;
+      place((ts - start) / 1000 / daySeconds);
+      raf = requestAnimationFrame(frame);
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      if (!on || document.hidden) return;
+      if (still.matches) { cme = null; place(0); place(1.6); }
+      else { start = null; cme = null; raf = requestAnimationFrame(frame); }
+    }
+    still.addEventListener('change', run);
+    document.addEventListener('visibilitychange', run);
+    window.cmeScene = { start() { on = true; run(); }, stop() { on = false; cancelAnimationFrame(raf); } };
+  })();
+
+  // The two dots under the animation switch between the moons and the solar storm.
+  (function () {
+    const dots = document.querySelectorAll('.scene-dots button');
+    dots.forEach(b => b.addEventListener('click', () => {
+      const scene = b.dataset.scene;
+      dots.forEach(d => d.setAttribute('aria-pressed', String(d === b)));
+      document.querySelectorAll('.scenes .sky').forEach(s => s.classList.toggle('off', s.id !== scene));
+      document.querySelectorAll('[data-caption]').forEach(c => { c.hidden = c.dataset.caption !== scene; });
+      if (scene === 'cme') window.cmeScene.start(); else window.cmeScene.stop();
+    }));
   })();
   </script>
 </body>

@@ -127,19 +127,35 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--on-night); }
 
 .orrery-wrap { margin: 0; }
-#orrery { width: 100%; height: auto; display: block; overflow: visible; }
-#orrery .orbit { fill: none; stroke: #3a4763; stroke-width: 1; }
-#orrery .orbit-mark { stroke: #6a6046; stroke-dasharray: 2 4; }
-#orrery .mark-ring { fill: none; stroke: var(--sulfur); stroke-width: 1.25; }
-#orrery .moon-label {
+.scenes { display: grid; }
+.sky { grid-area: 1 / 1; width: 100%; height: auto; display: block; overflow: visible; transition: opacity .45s, visibility 0s; }
+.sky.off { opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+@media (prefers-reduced-motion: reduce) { .sky, .sky.off { transition: none; } }
+.sky .orbit { fill: none; stroke: #3a4763; stroke-width: 1; }
+.sky .orbit-mark { stroke: #6a6046; stroke-dasharray: 2 4; }
+.sky .mark-ring { fill: none; stroke: var(--sulfur); stroke-width: 1.25; }
+.sky .moon-label {
   font-family: var(--display);
   font-size: 11px;
   fill: var(--on-night-muted);
   text-anchor: middle;
 }
-#orrery .moon-label-mark { fill: var(--sulfur); font-weight: 600; }
-#orrery .moon .moon-label { transition: opacity .25s; }
-#orrery .moon.near .moon-label { opacity: 0; }
+.sky .moon-label-mark { fill: var(--sulfur); font-weight: 600; }
+.sky .moon .moon-label { transition: opacity .25s; }
+.sky .moon.near .moon-label { opacity: 0; }
+.sky .readout { text-anchor: start; font-variant-numeric: tabular-nums; }
+
+.scene-dots { display: flex; justify-content: center; gap: .15rem; margin-top: .35rem; }
+.scene-dots button {
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.scene-dots button::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--on-night-muted); transition: background-color .2s, box-shadow .2s;
+}
+.scene-dots button:hover::before { box-shadow: inset 0 0 0 1.5px var(--on-night); }
+.scene-dots button[aria-pressed="true"]::before { background: var(--sulfur); box-shadow: inset 0 0 0 1.5px var(--sulfur); }
 
 .orrery-wrap figcaption {
   color: var(--on-night-muted);
