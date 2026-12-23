@@ -119,7 +119,7 @@
         <figcaption>
           <span data-caption="orrery">The Galilean moons in their real 1:2:4 resonance, sped up 19,000×.</span>
           <span data-caption="cme" hidden>A solar storm slowed by the solar wind, as in the drag-based model, sped up 54,000×.</span>
-          <span data-caption="cr3bp" hidden>From an orbit around L<sub>1</sub> (blue tube) to one around L<sub>2</sub> (red tube) with no burn, sped up 319,000×.</span>
+          <span data-caption="cr3bp" hidden>From an orbit around L<sub>1</sub> (blue tube) to one around L<sub>2</sub> (red tube) with no burn, sped up 308,000×.</span>
         </figcaption>
         <div class="scene-dots" role="group" aria-label="Animation">
           <button type="button" data-scene="orrery" aria-pressed="true" aria-label="Show the Galilean moons"></button>
@@ -346,7 +346,7 @@
         <li class="app">
           <a class="app-shot" href="https://giuliomacri.github.io/CR3BP/" tabindex="-1" aria-hidden="true"><img src="images/code/cr3bp.jpg" width="1200" height="750" alt="" loading="lazy"></a>
           <h3>CR3BP: periodic orbits in the three-body problem</h3>
-          <p>Browse the 32,586 periodic orbits of my MSc thesis around the Lagrange points of the Earth–Moon and Jupiter–Ganymede systems and around the Moon, with their stability and manifolds.</p>
+          <p>Browse the 32,130 periodic orbits of my MSc thesis around the Lagrange points of the Earth–Moon and Jupiter–Ganymede systems and around the Moon, with their stability and manifolds.</p>
           <p class="ref"><a href="https://giuliomacri.github.io/CR3BP/">Open the page</a><a href="https://github.com/giuliomacri/CR3BP">Code</a></p>
         </li>
       </ul>
@@ -638,7 +638,7 @@
     const ARR = [1.1648032723031183, -0.0706309590615697, -0.0629227883631696, -0.10626617778941444], TARR = 5.89012;
     const TILT = 0.5, S = 1480, XC = 0.999;
     const P = (x, y) => [S * (x - XC), -S * TILT * y];
-    const N_SEEDS = 16, EPS = 1e-6;
+    const N_SEEDS = 30, EPS = 1e-6;
     const R2 = 1738 / 384400;                       // radius of the Moon
 
     // planar CR3BP in the rotating frame, with the variational equations when s holds the STM
@@ -671,7 +671,17 @@
     }
     // step size: small near the Moon, never past the end time
     const step = (q, left) => Math.min(Math.abs(left), 0.003, 0.05 * Math.hypot(q[0] - xm, q[1]) ** 1.5) * Math.sign(left);
-    const dist = (p, poly) => { let m = Infinity; for (const o of poly) m = Math.min(m, (p[0] - o[0]) ** 2 + (p[1] - o[1]) ** 2); return Math.sqrt(m); };
+    // distance on screen from p to a closed polyline (an orbit, as about 240 points)
+    const dist = (p, poly) => {
+      let m = Infinity;
+      for (let i = 0, n = poly.length; i < n; i++) {
+        const a = poly[i], b = poly[(i + 1) % n], ux = b[0] - a[0], uy = b[1] - a[1], wx = p[0] - a[0], wy = p[1] - a[1];
+        const t = Math.max(0, Math.min(1, (wx * ux + wy * uy) / (ux * ux + uy * uy || 1)));
+        const dx = wx - t * ux, dy = wy - t * uy, q = dx * dx + dy * dy;
+        if (q < m) m = q;
+      }
+      return Math.sqrt(m);
+    };
     const d = (pts, close) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + (close ? 'Z' : '');
 
     // each orbit over one period with its state transition matrix, kept at N_SEEDS points
@@ -681,7 +691,7 @@
       const at = [], pts = [];
       for (let i = 0; i < STEPS; i++) {
         if (i % 100 === 0) at.push(Float64Array.from(s));
-        if (i % 4 === 0) pts.push(P(s[0], s[1]));
+        if (i % 12 === 0) pts.push(P(s[0], s[1]));
         rk4(s, h);
       }
       // unstable direction: the eigenvector of the monodromy matrix with the largest multiplier,
@@ -716,7 +726,7 @@
       return { pts, ts, len };
       function push() {
         const p = P(q[0], q[1]);
-        if (!off) { if (++n % 6 || dist(p, orbitPts) < 1.2) return; off = true; }
+        if (!off) { if (++n % 16 || dist(p, orbitPts) < 1.2) return; off = true; }
         const last = pts[pts.length - 1];
         const dl = last ? Math.hypot(p[0] - last[0], p[1] - last[1]) : 0;
         if (!last || dl > 1.5) { pts.push(p); ts.push(t); len.push((len[len.length - 1] || 0) + dl); }
@@ -724,7 +734,8 @@
     }
 
     let tubes = null, paths = null, trail = null, dot = null, path = null, tA = 0, tB = 0, TU_PER_S = 1;
-    function init() {
+    // the set-up as a series of short steps, so that it can run in the page's idle time
+    function* build() {
       const front = svg.querySelector('#cr3bp-front'), back = svg.querySelector('#cr3bp-lines');
 
       // the region the spacecraft cannot enter at this Jacobi constant, as a soft image
@@ -744,14 +755,18 @@
         img.data[k] = 150; img.data[k + 1] = 166; img.data[k + 2] = 200; img.data[k + 3] = Math.round(255 * a);
       }
       ctx.putImageData(img, 0, 0);
+      yield;
       mk('image', { href: cv.toDataURL(), x: -305, y: -125, width: 610, height: 250, mask: 'url(#cr3bp-fade)' }, back);
 
       // the two orbits and their tubes
-      const [o1, o2] = ORB.map(orbitAndSeeds);
-      const bl = o1.seeds.map(q => branch(q, o1.pts, true));
+      const o1 = orbitAndSeeds(ORB[0]); yield;
+      const o2 = orbitAndSeeds(ORB[1]); yield;
+      const bl = [], ru = [];
+      for (const q of o1.seeds) { bl.push(branch(q, o1.pts, true)); yield; }
+      for (const q of o2.seeds) { ru.push(branch(q, o2.pts, false)); yield; }
       // the stable manifold of the L2 orbit is the mirror image (y -> -y, t -> -t) of its unstable one
-      const rd = o2.seeds.map(q => branch(q, o2.pts, false)).map(b => ({ ...b, pts: b.pts.map(p => [p[0], -p[1]]) }));
-      tubes = mk('g', { fill: 'none', 'stroke-width': 0.8, 'stroke-linecap': 'round', mask: 'url(#cr3bp-fade)' }, back);
+      const rd = ru.map(b => ({ ...b, pts: b.pts.map(p => [p[0], -p[1]]) }));
+      tubes = mk('g', { fill: 'none', 'stroke-width': 0.7, 'stroke-linecap': 'butt', mask: 'url(#cr3bp-fade)' }, back);
       paths = [];
       for (const [set, color] of [[bl, '#5aa2e6'], [rd, '#e47a4b']]) for (const b of set) {
         if (b.pts.length < 2) continue;
@@ -764,6 +779,7 @@
       mk('path', { d: d(o1.pts, true) }, ring);
       mk('path', { d: d(o2.pts, true) }, ring);
 
+      yield;
       // the path with no burn, sampled in time: forward from DEP, then backward from ARR
       const fwd = [], bwd = [];
       for (const [q0, T, out, sgn] of [[DEP, TDEP, fwd, 1], [ARR, TARR, bwd, -1]]) {
@@ -780,11 +796,14 @@
         for (j = i; j < path.length && path[j].free; j++);
         if (j - i > best[1] - best[0]) best = [i, j];
       }
-      path.forEach((s, i) => { s.free = i >= best[0] && i < best[1]; });
+      // and extend it at both ends until it meets the line of each orbit
+      while (best[0] > 0 && dist(path[best[0] - 1].p, o1.pts) > 0.5) best[0]--;
+      while (best[1] < path.length && dist(path[best[1]].p, o2.pts) > 0.5) best[1]++;
+      path.forEach((s, i) => { s.free = i >= best[0] && i < Math.min(path.length, best[1] + 1); });
       // the dot rides each orbit for about half a turn before and after the path is on its own
       const free = path.filter(s => s.free);
-      tA = Math.max(0, free[0].t - 0.45 * ORB[0].T);
-      tB = Math.min(TDEP + TARR, free[free.length - 1].t + 0.45 * ORB[1].T);
+      tA = Math.max(0, free[0].t - 0.4 * ORB[0].T);
+      tB = Math.min(TDEP + TARR, free[free.length - 1].t + 0.4 * ORB[1].T);
       TU_PER_S = (tB - tA) / RIDE;
       trail = mk('path', { fill: 'none', stroke: '#e0b23a', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, front);
       dot = mk('circle', { r: 3, fill: '#fff4d6', stroke: '#e0b23a', 'stroke-width': 1.5, opacity: 0 }, front);
@@ -821,6 +840,7 @@
         let l = p.b.len[lo];
         if (lo < ts.length - 1) l += (p.b.len[lo + 1] - l) * (t - ts[lo]) / (ts[lo + 1] - ts[lo]);
         p.el.setAttribute('stroke-dashoffset', (p.L - l).toFixed(1));
+        p.el.setAttribute('visibility', l > 0.5 ? 'visible' : 'hidden');
       }
     }
     function ride(sec) {        // the dot along the path and its trail up to where it is
@@ -843,8 +863,8 @@
       if (start === null) start = ts;
       const sec = ((ts - start) / 1000) % CYCLE;
       grow(sec); ride(sec);
-      const o = sec > CYCLE - FADE ? (1 - (sec - CYCLE + FADE) / FADE).toFixed(3) : 1;
-      tubes.setAttribute('opacity', o); trail.setAttribute('opacity', o);
+      const o = sec > CYCLE - FADE ? 1 - (sec - CYCLE + FADE) / FADE : 1;
+      tubes.setAttribute('opacity', (o * Math.min(1, sec / 0.6)).toFixed(3)); trail.setAttribute('opacity', o.toFixed(3));
       raf = requestAnimationFrame(frame);
     }
     function run() {
@@ -855,7 +875,15 @@
     }
     still.addEventListener('change', run);
     document.addEventListener('visibilitychange', run);
-    window.cr3bpScene = { get days() { return (tB - tA) * 4.3425; }, start() { if (!tubes) init(); on = true; run(); }, stop() { on = false; cancelAnimationFrame(raf); } };
+    let job = null, ready = false;
+    function init() { job = job || build(); while (!job.next().done); ready = true; }
+    window.cr3bpScene = { get days() { return (tB - tA) * 4.3425; }, start() { if (!ready) init(); on = true; run(); }, stop() { on = false; cancelAnimationFrame(raf); } };
+    // compute everything in small steps while the page is idle, well before the scene is first shown
+    if (window.requestIdleCallback) addEventListener('load', () => setTimeout(() => {
+      job = job || build();
+      const step = (dl) => { if (ready) return; while (dl.timeRemaining() > 4) if (job.next().done) { ready = true; return; } requestIdleCallback(step); };
+      requestIdleCallback(step);
+    }, 3000));
   })();
 
   // The dots under the animation switch between the moons, the solar storm and the orbits.
