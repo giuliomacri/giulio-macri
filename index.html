@@ -100,14 +100,31 @@
           <text id="cme-speed" class="moon-label readout" x="-300" y="104"></text>
           <text id="cme-wind" class="moon-label readout" x="-300" y="119"></text>
         </svg>
+        <svg id="cr3bp" class="sky off" viewBox="-305 -125 610 250" role="img" aria-labelledby="cr3bp-title cr3bp-desc">
+          <title id="cr3bp-title">From an orbit around L1 to one around L2, past the Moon</title>
+          <desc id="cr3bp-desc">Two periodic orbits with the same energy, around the Earth–Moon Lagrange points L1 and L2 on either side of the Moon. The paths that leave the first (blue, its unstable manifold) and those that reach the second (red, its stable manifold) form two tubes that meet below the Moon; a spacecraft on a path that lies in both goes from one orbit to the other with no burn.</desc>
+          <defs>
+            <radialGradient id="cr3bp-edge">
+              <stop offset=".78" stop-color="#fff"/>
+              <stop offset="1" stop-color="#000"/>
+            </radialGradient>
+            <mask id="cr3bp-fade" maskUnits="userSpaceOnUse" x="-305" y="-125" width="610" height="250">
+              <rect x="-305" y="-125" width="610" height="250" fill="url(#cr3bp-edge)"/>
+            </mask>
+          </defs>
+          <g id="cr3bp-lines"></g>
+          <g id="cr3bp-front"></g>
+        </svg>
         </div>
         <figcaption>
           <span data-caption="orrery">The Galilean moons in their real 1:2:4 resonance, sped up 19,000×.</span>
           <span data-caption="cme" hidden>A solar storm slowed by the solar wind, as in the drag-based model, sped up 54,000×.</span>
+          <span data-caption="cr3bp" hidden>From an orbit around L<sub>1</sub> (blue tube) to one around L<sub>2</sub> (red tube) with no burn, sped up 319,000×.</span>
         </figcaption>
         <div class="scene-dots" role="group" aria-label="Animation">
           <button type="button" data-scene="orrery" aria-pressed="true" aria-label="Show the Galilean moons"></button>
           <button type="button" data-scene="cme" aria-pressed="false" aria-label="Show a solar storm"></button>
+          <button type="button" data-scene="cr3bp" aria-pressed="false" aria-label="Show the orbits around a Lagrange point"></button>
         </div>
       </figure>
     </div>
@@ -329,7 +346,7 @@
         <li class="app">
           <a class="app-shot" href="https://giuliomacri.github.io/CR3BP/" tabindex="-1" aria-hidden="true"><img src="images/code/cr3bp.jpg" width="1200" height="750" alt="" loading="lazy"></a>
           <h3>CR3BP: periodic orbits in the three-body problem</h3>
-          <p>Browse the 33,027 periodic orbits of my MSc thesis around the Lagrange points of the Earth–Moon and Jupiter–Ganymede systems and around the Moon, with their stability and manifolds.</p>
+          <p>Browse the 32,586 periodic orbits of my MSc thesis around the Lagrange points of the Earth–Moon and Jupiter–Ganymede systems and around the Moon, with their stability and manifolds.</p>
           <p class="ref"><a href="https://giuliomacri.github.io/CR3BP/">Open the page</a><a href="https://github.com/giuliomacri/CR3BP">Code</a></p>
         </li>
       </ul>
@@ -594,7 +611,254 @@
     window.cmeScene = { start() { on = true; run(); }, stop() { on = false; cancelAnimationFrame(raf); } };
   })();
 
-  // The two dots under the animation switch between the moons and the solar storm.
+  // Near the Moon: a periodic orbit around L1 and one around L2 with the same Jacobi constant
+  // (orbit 85 of the L1 Lyapunov family of my MSc thesis and its L2 partner), the tubes of
+  // paths that leave the first (unstable manifold, blue) and reach the second (stable manifold,
+  // red) up to where they meet below the Moon, and one path that lies on both: it goes from
+  // one orbit to the other with no burn. Everything but that path's two end states is
+  // computed here in the browser.
+  (function () {
+    const svg = document.getElementById('cr3bp');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs, parent) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    };
+    const mu = 0.0121505856, xm = 1 - mu;          // Earth–Moon mass parameter, Moon at x = 1 - mu
+    const C = 3.1496890635469272;                   // Jacobi constant of both orbits
+    const ORB = [
+      { X0: [0.8158848029451085, 0, 0, 0.20809041671863288], T: 2.846248291967893, side: 1 },     // around L1
+      { X0: [1.1820899788753207, 0, 0, -0.1646575430875721], T: 3.4213192207154584, side: -1 },   // around L2
+    ];
+    // the path with no burn: it starts 1e-6 from the L1 orbit along its unstable direction and
+    // ends 1e-6 from the L2 orbit along its stable direction (found offline, matched to 1e-11)
+    const DEP = [0.8168622661611447, -0.02036266409250387, -0.019666001398932546, 0.20298825945023685], TDEP = 4.65666;
+    const ARR = [1.1648032723031183, -0.0706309590615697, -0.0629227883631696, -0.10626617778941444], TARR = 5.89012;
+    const TILT = 0.5, S = 1480, XC = 0.999;
+    const P = (x, y) => [S * (x - XC), -S * TILT * y];
+    const N_SEEDS = 16, EPS = 1e-6;
+    const R2 = 1738 / 384400;                       // radius of the Moon
+
+    // planar CR3BP in the rotating frame, with the variational equations when s holds the STM
+    function f(s, d) {
+      const x = s[0], y = s[1], vx = s[2], vy = s[3];
+      const a = x + mu, b = x - 1 + mu, y2 = y * y;
+      const r1s = a * a + y2, r2s = b * b + y2, r1 = Math.sqrt(r1s), r2 = Math.sqrt(r2s);
+      const k1 = (1 - mu) / (r1s * r1), k2 = mu / (r2s * r2);
+      d[0] = vx; d[1] = vy;
+      d[2] = 2 * vy + x - k1 * a - k2 * b;
+      d[3] = -2 * vx + y - k1 * y - k2 * y;
+      if (s.length > 4) {
+        const c1 = 3 * k1 / r1s, c2 = 3 * k2 / r2s;
+        const Uxx = 1 - k1 - k2 + c1 * a * a + c2 * b * b, Uyy = 1 - k1 - k2 + (c1 + c2) * y2, Uxy = (c1 * a + c2 * b) * y;
+        for (let j = 0; j < 4; j++) {       // s[4 + 4 i + j] = Phi_ij
+          const p0 = s[4 + j], p1 = s[8 + j], p2 = s[12 + j], p3 = s[16 + j];
+          d[4 + j] = p2; d[8 + j] = p3;
+          d[12 + j] = Uxx * p0 + Uxy * p1 + 2 * p3;
+          d[16 + j] = Uxy * p0 + Uyy * p1 - 2 * p2;
+        }
+      }
+    }
+    const K = [0, 1, 2, 3, 4].map(() => new Float64Array(20));
+    function rk4(s, h) {
+      const n = s.length, [k1, k2, k3, k4, t] = K;
+      f(s, k1); for (let i = 0; i < n; i++) t[i] = s[i] + h / 2 * k1[i];
+      f(t, k2); for (let i = 0; i < n; i++) t[i] = s[i] + h / 2 * k2[i];
+      f(t, k3); for (let i = 0; i < n; i++) t[i] = s[i] + h * k3[i];
+      f(t, k4); for (let i = 0; i < n; i++) s[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
+    }
+    // step size: small near the Moon, never past the end time
+    const step = (q, left) => Math.min(Math.abs(left), 0.003, 0.05 * Math.hypot(q[0] - xm, q[1]) ** 1.5) * Math.sign(left);
+    const dist = (p, poly) => { let m = Infinity; for (const o of poly) m = Math.min(m, (p[0] - o[0]) ** 2 + (p[1] - o[1]) ** 2); return Math.sqrt(m); };
+    const d = (pts, close) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + (close ? 'Z' : '');
+
+    // each orbit over one period with its state transition matrix, kept at N_SEEDS points
+    function orbitAndSeeds(o) {
+      const STEPS = N_SEEDS * 100, h = o.T / STEPS;
+      const s = new Float64Array(20); s.set(o.X0); s[4] = s[9] = s[14] = s[19] = 1;
+      const at = [], pts = [];
+      for (let i = 0; i < STEPS; i++) {
+        if (i % 100 === 0) at.push(Float64Array.from(s));
+        if (i % 4 === 0) pts.push(P(s[0], s[1]));
+        rk4(s, h);
+      }
+      // unstable direction: the eigenvector of the monodromy matrix with the largest multiplier,
+      // with the sign that points towards the Moon at the start (x0 is the far side of each orbit)
+      const M = s.slice(4);
+      let v = [1, 0.4, -0.3, 0.2];
+      for (let it = 0; it < 12; it++) {
+        const w = [0, 1, 2, 3].map(i => M[4 * i] * v[0] + M[4 * i + 1] * v[1] + M[4 * i + 2] * v[2] + M[4 * i + 3] * v[3]);
+        const n = Math.hypot(...w); v = w.map(c => c / n);
+      }
+      if (Math.sign(v[0]) !== o.side) v = v.map(c => -c);
+      const seeds = at.map(a => {
+        const w = [0, 1, 2, 3].map(i => a[4 + 4 * i] * v[0] + a[5 + 4 * i] * v[1] + a[6 + 4 * i] * v[2] + a[7 + 4 * i] * v[3]);
+        const n = Math.hypot(...w);
+        return Float64Array.from([0, 1, 2, 3].map(i => a[i] + EPS * w[i] / n));
+      });
+      return { pts, seeds };
+    }
+
+    // a branch of the unstable manifold up to the line x = 1 - mu below (L1) or above (L2) the
+    // Moon, without the part that still hugs the orbit; times count from where it leaves it
+    function branch(q, orbitPts, below) {
+      const pts = [], ts = [], len = [];
+      let t = 0, off = false, n = 0;
+      while (t < 25) {
+        const x0 = q[0], h = step(q, 1);
+        rk4(q, h); t += h;
+        if (Math.hypot(q[0] - xm, q[1]) < R2) break;
+        if ((x0 - xm) * (q[0] - xm) < 0 && (below ? q[1] < 0 : q[1] > 0)) { push(); break; }
+        push();
+      }
+      return { pts, ts, len };
+      function push() {
+        const p = P(q[0], q[1]);
+        if (!off) { if (++n % 6 || dist(p, orbitPts) < 1.2) return; off = true; }
+        const last = pts[pts.length - 1];
+        const dl = last ? Math.hypot(p[0] - last[0], p[1] - last[1]) : 0;
+        if (!last || dl > 1.5) { pts.push(p); ts.push(t); len.push((len[len.length - 1] || 0) + dl); }
+      }
+    }
+
+    let tubes = null, paths = null, trail = null, dot = null, path = null, tA = 0, tB = 0, TU_PER_S = 1;
+    function init() {
+      const front = svg.querySelector('#cr3bp-front'), back = svg.querySelector('#cr3bp-lines');
+
+      // the region the spacecraft cannot enter at this Jacobi constant, as a soft image
+      const R = 1, W = 610 * R, H = 250 * R, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H);
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const x = XC + (i / R - 305) / S, y = -(j / R - 125) / (S * TILT);
+        const r1 = Math.hypot(x + mu, y), r2 = Math.hypot(x - 1 + mu, y);
+        const F = x * x + y * y + 2 * (1 - mu) / r1 + 2 * mu / r2 - C;           // 2 Omega - C, < 0 inside
+        const gx = 2 * x - 2 * (1 - mu) * (x + mu) / r1 ** 3 - 2 * mu * (x - 1 + mu) / r2 ** 3;
+        const gy = 2 * y - 2 * (1 - mu) * y / r1 ** 3 - 2 * mu * y / r2 ** 3;
+        const px = Math.abs(F) / Math.hypot(gx / S * R, gy / (S * TILT) * R);   // distance to the edge in pixels
+        const edge = Math.max(0, 1 - px / 1.1), inside = F < 0 ? Math.min(1, px / 1.1 + 0.5) : 0;
+        const a = Math.max(0.34 * edge, 0.075 * inside);
+        const k = 4 * (j * W + i);
+        img.data[k] = 150; img.data[k + 1] = 166; img.data[k + 2] = 200; img.data[k + 3] = Math.round(255 * a);
+      }
+      ctx.putImageData(img, 0, 0);
+      mk('image', { href: cv.toDataURL(), x: -305, y: -125, width: 610, height: 250, mask: 'url(#cr3bp-fade)' }, back);
+
+      // the two orbits and their tubes
+      const [o1, o2] = ORB.map(orbitAndSeeds);
+      const bl = o1.seeds.map(q => branch(q, o1.pts, true));
+      // the stable manifold of the L2 orbit is the mirror image (y -> -y, t -> -t) of its unstable one
+      const rd = o2.seeds.map(q => branch(q, o2.pts, false)).map(b => ({ ...b, pts: b.pts.map(p => [p[0], -p[1]]) }));
+      tubes = mk('g', { fill: 'none', 'stroke-width': 0.8, 'stroke-linecap': 'round', mask: 'url(#cr3bp-fade)' }, back);
+      paths = [];
+      for (const [set, color] of [[bl, '#5aa2e6'], [rd, '#e47a4b']]) for (const b of set) {
+        if (b.pts.length < 2) continue;
+        const L = b.len[b.len.length - 1];
+        const el = mk('path', { d: d(b.pts), stroke: color, 'stroke-opacity': 0.6,
+                                'stroke-dasharray': `${L.toFixed(1)} ${(L + 10).toFixed(1)}`, 'stroke-dashoffset': L.toFixed(1) }, tubes);
+        paths.push({ el, b, L });
+      }
+      const ring = mk('g', { fill: 'none', stroke: '#dfe4ee', 'stroke-width': 1.3 }, front);
+      mk('path', { d: d(o1.pts, true) }, ring);
+      mk('path', { d: d(o2.pts, true) }, ring);
+
+      // the path with no burn, sampled in time: forward from DEP, then backward from ARR
+      const fwd = [], bwd = [];
+      for (const [q0, T, out, sgn] of [[DEP, TDEP, fwd, 1], [ARR, TARR, bwd, -1]]) {
+        const q = Float64Array.from(q0); let t = 0;
+        out.push([q[0], q[1], 0]);
+        while (Math.abs(t) < T - 1e-12) { const h = step(q, sgn * T - t); rk4(q, h); t += h; out.push([q[0], q[1], Math.abs(t)]); }
+      }
+      path = fwd.map(([x, y, t]) => ({ p: P(x, y), t }))
+        .concat(bwd.reverse().slice(1).map(([x, y, t]) => ({ p: P(x, y), t: TDEP + TARR - t })));
+      // the trail shows only the part away from the two orbits, where the path is on its own
+      path.forEach(s => { s.free = dist(s.p, o1.pts) > 4 && dist(s.p, o2.pts) > 4; });
+      let best = [0, 0];                                // keep the longest stretch away from both
+      for (let i = 0, j; i < path.length; i = j + 1) {
+        for (j = i; j < path.length && path[j].free; j++);
+        if (j - i > best[1] - best[0]) best = [i, j];
+      }
+      path.forEach((s, i) => { s.free = i >= best[0] && i < best[1]; });
+      // the dot rides each orbit for about half a turn before and after the path is on its own
+      const free = path.filter(s => s.free);
+      tA = Math.max(0, free[0].t - 0.45 * ORB[0].T);
+      tB = Math.min(TDEP + TARR, free[free.length - 1].t + 0.45 * ORB[1].T);
+      TU_PER_S = (tB - tA) / RIDE;
+      trail = mk('path', { fill: 'none', stroke: '#e0b23a', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, front);
+      dot = mk('circle', { r: 3, fill: '#fff4d6', stroke: '#e0b23a', 'stroke-width': 1.5, opacity: 0 }, front);
+
+      // the Moon and the Lagrange points L1 and L2
+      const [mx, my] = P(xm, 0), rm = R2 * S;
+      const g = mk('g', { class: 'moon', transform: `translate(${mx.toFixed(1)} ${my.toFixed(1)})` }, front);
+      mk('circle', { r: rm.toFixed(2), fill: '#bdb6a8' }, g);
+      mk('text', { y: -rm - 6, class: 'moon-label' }, g).textContent = 'Moon';
+      const dOm = x => x - (1 - mu) * (x + mu) / Math.abs(x + mu) ** 3 - mu * (x - 1 + mu) / Math.abs(x - 1 + mu) ** 3;
+      [[1, 0.84], [2, 1.16]].forEach(([k, x]) => {
+        for (let i = 0; i < 40; i++) x -= dOm(x) / ((dOm(x + 1e-7) - dOm(x - 1e-7)) / 2e-7);
+        const [px, py] = P(x, 0);
+        const gl = mk('g', { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)})` }, front);
+        mk('circle', { r: 1.8, fill: '#a3adc0' }, gl);
+        const t = mk('text', { x: 5, y: -6, class: 'moon-label' }, gl);
+        t.textContent = 'L';
+        mk('tspan', { 'baseline-shift': 'sub', 'font-size': '75%' }, t).textContent = k;
+      });
+    }
+
+    // the time line of one cycle, in seconds
+    const GROW = 2.6;                                   // the tubes
+    const T0 = 1.0, RIDE = 5.4;                         // the path, from T0 to T0 + RIDE
+    const HOLD = 1.6, FADE = 0.8, CYCLE = T0 + RIDE + HOLD + FADE;
+
+    function grow(sec) {        // draw each branch of the tubes up to the time it has reached
+      const u = Math.min(1, sec / GROW);
+      for (const p of paths) {
+        const ts = p.b.ts, t = ts[0] + u * (ts[ts.length - 1] - ts[0]);
+        let lo = 0, hi = ts.length - 1;
+        if (t >= ts[hi]) lo = hi;
+        else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= t) lo = m; else hi = m; }
+        let l = p.b.len[lo];
+        if (lo < ts.length - 1) l += (p.b.len[lo + 1] - l) * (t - ts[lo]) / (ts[lo + 1] - ts[lo]);
+        p.el.setAttribute('stroke-dashoffset', (p.L - l).toFixed(1));
+      }
+    }
+    function ride(sec) {        // the dot along the path and its trail up to where it is
+      const t = tA + Math.max(0, sec - T0) * TU_PER_S;
+      let s = '', pen = false, k = 0;
+      for (; k < path.length && path[k].t <= t; k++) {
+        const q = path[k];
+        if (q.free) { s += (pen ? 'L' : 'M') + q.p[0].toFixed(1) + ' ' + q.p[1].toFixed(1); pen = true; } else pen = false;
+      }
+      trail.setAttribute('d', s);
+      const q = path[Math.min(k, path.length - 1)].p;
+      dot.setAttribute('cx', q[0].toFixed(1)); dot.setAttribute('cy', q[1].toFixed(1));
+      const e = Math.min(sec - T0, T0 + RIDE - sec) / 0.25;
+      dot.setAttribute('opacity', Math.max(0, Math.min(1, e)).toFixed(2));
+    }
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let start = null, raf = null, on = false;
+    function frame(ts) {
+      if (start === null) start = ts;
+      const sec = ((ts - start) / 1000) % CYCLE;
+      grow(sec); ride(sec);
+      const o = sec > CYCLE - FADE ? (1 - (sec - CYCLE + FADE) / FADE).toFixed(3) : 1;
+      tubes.setAttribute('opacity', o); trail.setAttribute('opacity', o);
+      raf = requestAnimationFrame(frame);
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      if (!on || document.hidden) return;
+      if (still.matches) { tubes.setAttribute('opacity', 1); trail.setAttribute('opacity', 1); grow(GROW); ride(T0 + RIDE); }
+      else { start = null; raf = requestAnimationFrame(frame); }
+    }
+    still.addEventListener('change', run);
+    document.addEventListener('visibilitychange', run);
+    window.cr3bpScene = { get days() { return (tB - tA) * 4.3425; }, start() { if (!tubes) init(); on = true; run(); }, stop() { on = false; cancelAnimationFrame(raf); } };
+  })();
+
+  // The dots under the animation switch between the moons, the solar storm and the orbits.
   // The scenes alternate on their own until a visitor picks one.
   (function () {
     const AUTO_MS = 8000;              // time on each scene: one storm reaches Earth in about 5 s
@@ -606,6 +870,7 @@
       document.querySelectorAll('.scenes .sky').forEach(s => s.classList.toggle('off', s.id !== scene));
       document.querySelectorAll('[data-caption]').forEach(c => { c.hidden = c.dataset.caption !== scene; });
       if (scene === 'cme') window.cmeScene.start(); else window.cmeScene.stop();
+      if (scene === 'cr3bp') window.cr3bpScene.start(); else window.cr3bpScene.stop();
     }
     function schedule() {
       clearTimeout(timer);
