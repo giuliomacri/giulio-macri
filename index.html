@@ -768,12 +768,15 @@
       const rd = ru.map(b => ({ ...b, pts: b.pts.map(p => [p[0], -p[1]]) }));
       tubes = mk('g', { fill: 'none', 'stroke-width': 0.7, 'stroke-linecap': 'butt', mask: 'url(#cr3bp-fade)' }, back);
       paths = [];
+      // each branch is drawn as the part of its line up to where it has got, written into the path's data: no
+      // dash pattern, which Safari draws in the wrong place on the longest lines
       for (const [set, color] of [[bl, '#5aa2e6'], [rd, '#e47a4b']]) for (const b of set) {
         if (b.pts.length < 2) continue;
-        const L = b.len[b.len.length - 1];
-        const el = mk('path', { d: d(b.pts), stroke: color, 'stroke-opacity': 0.6,
-                                'stroke-dasharray': `${L.toFixed(1)} ${(L + 10).toFixed(1)}`, 'stroke-dashoffset': L.toFixed(1) }, tubes);
-        paths.push({ el, b, L, tube: color });
+        const full = d(b.pts), off = [0];             // off[j]: where the j-th point starts in full
+        for (let j = 1; j < b.pts.length; j++) off.push(full.indexOf('L', off[j - 1] + 1));
+        off.push(full.length);
+        const el = mk('path', { d: '', stroke: color, 'stroke-opacity': 0.6, visibility: 'hidden' }, tubes);
+        paths.push({ el, b, full, off, key: null, tube: color });
       }
       for (const color of ['#5aa2e6', '#e47a4b']) {      // the time span of each tube, from its first branch to leave to its last to arrive
         const set = paths.filter((p) => p.tube === color);
@@ -845,10 +848,16 @@
         let lo = 0, hi = ts.length - 1;
         if (t >= ts[hi]) lo = hi;
         else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= t) lo = m; else hi = m; }
-        let l = p.b.len[lo];
-        if (lo < ts.length - 1) l += (p.b.len[lo + 1] - l) * (t - ts[lo]) / (ts[lo + 1] - ts[lo]);
-        p.el.setAttribute('stroke-dashoffset', (p.L - l).toFixed(1));
-        p.el.setAttribute('visibility', l > 0.5 ? 'visible' : 'hidden');
+        const fr = lo < ts.length - 1 ? (t - ts[lo]) / (ts[lo + 1] - ts[lo]) : 0;
+        const l = p.b.len[lo] + (lo < ts.length - 1 ? (p.b.len[lo + 1] - p.b.len[lo]) * fr : 0);
+        if (l <= 0.5) { p.el.setAttribute('visibility', 'hidden'); p.key = null; continue; }
+        const a = p.b.pts[lo], b = p.b.pts[Math.min(lo + 1, ts.length - 1)];
+        const x = (a[0] + (b[0] - a[0]) * fr).toFixed(1), y = (a[1] + (b[1] - a[1]) * fr).toFixed(1);
+        const key = lo + ' ' + x + ' ' + y;
+        if (key === p.key) continue;                     // nothing has moved on this line
+        p.key = key;
+        p.el.setAttribute('d', p.full.slice(0, p.off[lo + 1]) + 'L' + x + ' ' + y);
+        p.el.setAttribute('visibility', 'visible');
       }
     }
     function ride(sec) {        // the dot along the path and its trail up to where it is
