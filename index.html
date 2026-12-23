@@ -773,7 +773,12 @@
         const L = b.len[b.len.length - 1];
         const el = mk('path', { d: d(b.pts), stroke: color, 'stroke-opacity': 0.6,
                                 'stroke-dasharray': `${L.toFixed(1)} ${(L + 10).toFixed(1)}`, 'stroke-dashoffset': L.toFixed(1) }, tubes);
-        paths.push({ el, b, L });
+        paths.push({ el, b, L, tube: color });
+      }
+      for (const color of ['#5aa2e6', '#e47a4b']) {      // the time span of each tube, from its first branch to leave to its last to arrive
+        const set = paths.filter((p) => p.tube === color);
+        const span = [Math.min(...set.map((p) => p.b.ts[0])), Math.max(...set.map((p) => p.b.ts[p.b.ts.length - 1]))];
+        set.forEach((p) => { p.span = span; });
       }
       const ring = mk('g', { fill: 'none', stroke: '#dfe4ee', 'stroke-width': 1.3 }, front);
       mk('path', { d: d(o1.pts, true) }, ring);
@@ -830,10 +835,13 @@
     const T0 = 1.0, RIDE = 5.4;                         // the path, from T0 to T0 + RIDE
     const HOLD = 1.6, FADE = 0.8, CYCLE = T0 + RIDE + HOLD + FADE;
 
-    function grow(sec) {        // draw each branch of the tubes up to the time it has reached
+    // draw each branch of a tube up to the same time since it left its orbit's neighbourhood: the tube moves as
+    // one front, as the flow does; each branch stops at the line below the Moon, and each tube is complete at GROW
+    function grow(sec) {
       const u = Math.min(1, sec / GROW);
       for (const p of paths) {
-        const ts = p.b.ts, t = ts[0] + u * (ts[ts.length - 1] - ts[0]);
+        const ts = p.b.ts, t = p.span[0] + u * (p.span[1] - p.span[0]);
+        if (t < ts[0]) { p.el.setAttribute('visibility', 'hidden'); continue; }
         let lo = 0, hi = ts.length - 1;
         if (t >= ts[hi]) lo = hi;
         else while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= t) lo = m; else hi = m; }
