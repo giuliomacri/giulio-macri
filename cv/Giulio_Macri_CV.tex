@@ -63,9 +63,9 @@
 
 % ---------------------------------------------------------------- Section heading: rule above, display bold
 \newcommand{\sect}[1]{%
-  \par\vspace{0.5em}%
+  \par\vspace{0.3em}%
   {\color{rule}\rule{\linewidth}{0.5pt}}\par\vspace{0.45em}%
-  {\dbold\fontsize{16}{18}\selectfont\color{ink}#1}\par\vspace{0.5em}}
+  {\dbold\fontsize{16}{18}\selectfont\color{ink}#1}\par\vspace{0.35em}}
 
 % ---------------------------------------------------------------- Rail entries (date | logo | text)
 \newlength{\railw}\setlength{\railw}{3.75cm}
@@ -115,7 +115,7 @@
 \newlength{\colw}\AtBeginDocument{\setlength{\colw}{\dimexpr(\textwidth-1.2cm)/2\relax}}
 \newcommand{\skillcell}[2]{%
   \begin{minipage}[t]{\colw}
-    \vspace{0.85em}
+    \vspace{0.6em}
     {\dsemi\fontsize{11.4}{14}\selectfont\color{ink}#1}\par\vspace{0.12em}
     {\fontsize{9.3}{12.8}\selectfont\color{muted}\RaggedRight #2}\par\vspace{0.1em}
   \end{minipage}}
@@ -249,6 +249,9 @@
          {Solid and fluid mechanics}{Finite-element simulation of structures and incompressible flows.}
 \skillrow{Data analysis}{Time-series and frequency analysis, data visualisation (spacecraft data).}
          {Tools}{MATLAB, Python, Fortran, Wolfram Mathematica, Git, LaTeX, HTML, Linux command line; Fusion 360 and other CAD software, Blender.}
+
+\sect{Awards}
+\actc{2017}{Italian Mathematical Olympiad}{Cesenatico. National finals, team competition.}
 
 \sect{Conferences}
 \actc{2025, 2026}{Europlanet Science Congress (EPSC)}{\ol{https://doi.org/10.5194/epsc-dps2025-691}{Helsinki (2025)}, \ol{https://doi.org/10.5194/epsc2026-864}{The Hague (2026)}.}
